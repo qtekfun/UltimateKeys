@@ -124,6 +124,7 @@ class MarginMicTest {
         assertTrue(zone.contains(390f, 320f))
         assertFalse(zone.contains(100f, 320f))
         assertFalse(zone.contains(390f, 250f))
+        assertFalse(zone.contains(390f, 305f), "just under the keys still types")
     }
 
     @Test
@@ -176,9 +177,9 @@ class MarginMicTest {
     }
 
     @Test
-    fun `by default the dictation key is in the margin, not in a key of the bottom row`() {
+    fun `by default the dictation key is on the suggestion bar, away from the thumbs`() {
         assertEquals(
-            com.qtekfun.ultimatekeys.style.MicPlacement.BOTTOM_MARGIN,
+            com.qtekfun.ultimatekeys.style.MicPlacement.SUGGESTION_BAR,
             Style().bottomRow.micPlacement
         )
     }

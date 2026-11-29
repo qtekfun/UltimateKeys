@@ -56,6 +56,9 @@ const val GLOBE_MENU_SETTINGS = 0
 const val GLOBE_MENU_KEYBOARDS = 1
 const val GLOBE_MENU_LANGUAGES = 2
 
+/** Only in the emoji key's menu: the language key itself switches with a tap. */
+const val GLOBE_MENU_NEXT_LANGUAGE = 3
+
 /** Connects the surface, the typing logic, the settings and the feedback. Main thread only. */
 class KeyboardController(
     val logic: InputLogic,
@@ -295,6 +298,7 @@ class KeyboardController(
             GLOBE_MENU_SETTINGS -> openSettings()
             GLOBE_MENU_KEYBOARDS -> showImePicker()
             GLOBE_MENU_LANGUAGES -> openLanguages()
+            GLOBE_MENU_NEXT_LANGUAGE -> cycleLayout()
         }
     }
 

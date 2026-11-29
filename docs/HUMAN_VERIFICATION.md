@@ -130,3 +130,9 @@ Things that need a physical device or human judgment. Tick when done.
 - [ ] Restore the same backup on a second phone or after clearing the app's data: the keyboard comes up with the same look and settings.
 - [ ] Try to restore a file that is not a backup (a photo, a style export): it is refused with a clear message and nothing changes.
 
+## Typing accuracy (1.7.0)
+
+- [ ] On a narrow screen (a foldable folded), type quickly with two thumbs: no swapped letters, no accidental periods or dictation.
+- [ ] Mistype a letter by one key and press space: the word is corrected.
+- [ ] The key tick is short and the intensity setting changes it.
+- [ ] Hold the emoji key: settings, keyboards, languages and the next language can be picked by sliding.

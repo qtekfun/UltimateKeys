@@ -47,6 +47,7 @@ import com.qtekfun.ultimatekeys.ime.panels.PanelHost
 import com.qtekfun.ultimatekeys.ime.panels.PanelKind
 import com.qtekfun.ultimatekeys.ime.panels.PanelTheme
 import com.qtekfun.ultimatekeys.ime.voice.VoicePanel
+import com.qtekfun.ultimatekeys.languages.LanguageCatalog
 import com.qtekfun.ultimatekeys.style.MicPlacement
 import com.qtekfun.ultimatekeys.style.PanelTransition
 import com.qtekfun.ultimatekeys.style.ToolIcons
@@ -204,7 +205,9 @@ fun KeyboardSurface(controller: KeyboardController, modifier: Modifier = Modifie
             dragStep = 14.dp.toPx(),
             chooserMinCell = 44.dp.toPx(),
             chooserHeight = (rowDp * PREVIEW_RATIO).dp.toPx(),
-            chooserInset = 6.dp.toPx()
+            chooserInset = 6.dp.toPx(),
+            hysteresis = 8.dp.toPx(),
+            stripGuard = 4.dp.toPx()
         )
     }
     DisposableEffect(layout) { onDispose { gestures.cancelAll() } }
@@ -235,6 +238,10 @@ fun KeyboardSurface(controller: KeyboardController, modifier: Modifier = Modifie
     )
     gestures.marginMic = marginMic
     gestures.globeMenu = globeMenu
+    // Without a language key in the row, the emoji key's menu also switches language.
+    val nextLanguage = LanguageCatalog.find(settings.nextLanguage())?.spaceName
+        ?.takeIf { settings.enabledLanguages.size > 1 }
+    gestures.emojiMenu = globeMenu + listOfNotNull(nextLanguage)
     // The system bar area below the keys carries the keyboard's own background, like a margin.
     Box(
         modifier = modifier

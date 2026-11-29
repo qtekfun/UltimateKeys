@@ -3,6 +3,8 @@
 
 package com.qtekfun.ultimatekeys.engine
 
+import java.util.concurrent.ConcurrentHashMap
+
 /**
  * [NativeBridge] over the real JNI. Only array plumbing lives here; decisions belong to
  * [AospSuggestionEngine]. Covered by on-device tests, not by JVM unit tests.
@@ -19,6 +21,8 @@ internal object JniNativeBridge : NativeBridge {
     private const val OPTIONS_SIZE = 5
     private const val FULL_LOCALE_WEIGHT_IN_THOUSANDS = 1000
     private const val NOT_A_TOKEN = 0
+
+    private val geometries = ConcurrentHashMap<Long, KeyboardGeometry>()
 
     override fun openDictionary(
         path: String,
@@ -49,7 +53,7 @@ internal object JniNativeBridge : NativeBridge {
 
     override fun newProximityInfo(geometry: KeyboardGeometry): Long {
         val keys = geometry.keys
-        return NativeEngine.setProximityInfoNative(
+        val handle = NativeEngine.setProximityInfoNative(
             displayWidth = geometry.width,
             displayHeight = geometry.height,
             gridWidth = KeyboardGeometry.GRID_WIDTH,
@@ -68,12 +72,20 @@ internal object JniNativeBridge : NativeBridge {
             sweetSpotCenterYs = null,
             sweetSpotRadii = null
         )
+        geometries[handle] = geometry
+        return handle
     }
 
-    override fun releaseProximityInfo(proximityInfo: Long) =
+    override fun releaseProximityInfo(proximityInfo: Long) {
+        geometries.remove(proximityInfo)
         NativeEngine.releaseProximityInfoNative(proximityInfo)
+    }
 
-    @Suppress("LongMethod")
+    /**
+     * Two readings of what was typed, both returned (the caller keeps each word's best score): by where the
+     * keys are, which finds slips onto a neighbour, and by the characters alone, which keeps the room in the
+     * results for letters left out or added.
+     */
     override fun suggest(
         dictionary: Long,
         session: Long,
@@ -83,6 +95,21 @@ internal object JniNativeBridge : NativeBridge {
     ): List<RawSuggestion> {
         val input = composing.codePoints().toArray()
         if (input.size > MAX_WORD_LENGTH) return emptyList()
+        val byCharacters = query(dictionary, session, proximityInfo, input, context, null)
+        val points = geometries[proximityInfo]?.touchPoints(input)
+        if (input.isEmpty() || points == null) return byCharacters
+        return byCharacters + query(dictionary, session, proximityInfo, input, context, points)
+    }
+
+    @Suppress("LongMethod", "LongParameterList")
+    private fun query(
+        dictionary: Long,
+        session: Long,
+        proximityInfo: Long,
+        input: IntArray,
+        context: List<String>,
+        points: Pair<IntArray, IntArray>?
+    ): List<RawSuggestion> {
         val (prevWords, prevIsBeginning) = encodeContext(context)
         val options = IntArray(OPTIONS_SIZE).also {
             it[OPTION_BLOCK_OFFENSIVE] = 1
@@ -96,8 +123,8 @@ internal object JniNativeBridge : NativeBridge {
             dict = dictionary,
             proximityInfo = proximityInfo,
             traverseSession = session,
-            xCoordinates = IntArray(input.size) { NOT_A_COORDINATE },
-            yCoordinates = IntArray(input.size) { NOT_A_COORDINATE },
+            xCoordinates = points?.first ?: IntArray(input.size) { NOT_A_COORDINATE },
+            yCoordinates = points?.second ?: IntArray(input.size) { NOT_A_COORDINATE },
             times = IntArray(input.size),
             pointerIds = IntArray(input.size),
             inputCodePoints = input,

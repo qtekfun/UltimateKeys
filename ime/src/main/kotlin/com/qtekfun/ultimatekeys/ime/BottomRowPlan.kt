@@ -24,6 +24,10 @@ object BottomRowPlan {
         val globe = BottomSlot.GLOBE
         val comma = BottomSlot.COMMA
         return when (style.arrangement) {
+            // Few keys and a long space bar; the language menu is a long press on the emoji key.
+            BottomRowArrangement.SYMBOLS_COMMA_EMOJI_SPACE_PERIOD_ENTER ->
+                listOf(sw, comma, emoji, space, end, enter)
+
             // Two keys on each side of the space bar, so it sits in the middle under the thumbs.
             BottomRowArrangement.SYMBOLS_GLOBE_COMMA_SPACE_PERIOD_EMOJI_ENTER ->
                 listOfNotNull(

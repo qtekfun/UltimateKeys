@@ -16,12 +16,11 @@ class Feedback(context: Context) {
         VibratorManager::class.java
     ).defaultVibrator
     private val audio: AudioManager = context.getSystemService(AudioManager::class.java)
+    private val hasTick: Boolean =
+        vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK)
 
     fun keyDown(action: KeyAction?, hapticIntensity: Int, soundVolume: Int) {
-        if (hapticIntensity > 0 && vibrator.hasVibrator()) {
-            val amplitude = (hapticIntensity * MAX_AMPLITUDE / PERCENT).coerceIn(1, MAX_AMPLITUDE)
-            vibrator.vibrate(VibrationEffect.createOneShot(TICK_MS, amplitude))
-        }
+        if (hapticIntensity > 0 && vibrator.hasVibrator()) vibrate(hapticIntensity)
         if (soundVolume > 0) {
             val effect = when (action) {
                 KeyAction.SPACE -> AudioManager.FX_KEYPRESS_SPACEBAR
@@ -33,9 +32,25 @@ class Feedback(context: Context) {
         }
     }
 
+    /**
+     * A tick tuned by the phone's maker, which starts and stops the motor far more sharply than a timed buzz.
+     * The setting scales it; a motor without it gets the system's predefined tick.
+     */
+    private fun vibrate(intensity: Int) {
+        val effect = if (hasTick) {
+            VibrationEffect.startComposition()
+                .addPrimitive(
+                    VibrationEffect.Composition.PRIMITIVE_TICK,
+                    intensity / PERCENT.toFloat()
+                )
+                .compose()
+        } else {
+            VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
+        }
+        vibrator.vibrate(effect)
+    }
+
     private companion object {
-        const val TICK_MS = 12L
-        const val MAX_AMPLITUDE = 255
         const val PERCENT = 100
     }
 }

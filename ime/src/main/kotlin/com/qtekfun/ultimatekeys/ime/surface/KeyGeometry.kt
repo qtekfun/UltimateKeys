@@ -3,7 +3,9 @@
 
 package com.qtekfun.ultimatekeys.ime.surface
 
+import com.qtekfun.ultimatekeys.layouts.ActionKey
 import com.qtekfun.ultimatekeys.layouts.CharKey
+import com.qtekfun.ultimatekeys.layouts.KeyAction
 import com.qtekfun.ultimatekeys.layouts.KeyboardLayout
 import com.qtekfun.ultimatekeys.layouts.LayoutKey
 
@@ -102,8 +104,30 @@ class KeyGeometry(
                 bestDistance = d
             }
         }
-        return best
+        return best?.let { spaceReaching(it, x) }
     }
+
+    /**
+     * The space bar is by far the most typed of the bottom row, so its touch area reaches a little into the
+     * keys at its sides: a thumb that lands there means a space much more often than a period.
+     */
+    private fun spaceReaching(hit: PlacedKey, x: Float): PlacedKey {
+        if (hit.isSpace) return hit
+        val reach = hit.width * SPACE_REACH
+        val space = keys.firstOrNull { other ->
+            val fromLeft = hit.isNextTo(other.right, hit.left) && x < hit.left + reach
+            val fromRight = hit.isNextTo(hit.right, other.left) && x > hit.right - reach
+            other.isSpace && other.top == hit.top && (fromLeft || fromRight)
+        }
+        return space ?: hit
+    }
+
+    private val PlacedKey.isSpace: Boolean
+        get() = (key as? ActionKey)?.action == KeyAction.SPACE
+
+    /** Only the small neighbour across one key gap, not a key further along the row. */
+    private fun PlacedKey.isNextTo(edge: Float, otherEdge: Float): Boolean =
+        otherEdge - edge >= 0f && otherEdge - edge < width * NEIGHBOUR_GAP
 
     private class Item(val key: LayoutKey, val weight: Float)
 
@@ -144,5 +168,7 @@ class KeyGeometry(
         const val MIN_SPLIT_KEYS = 4
         const val LONG_KEY_WEIGHT = 2f
         const val EPSILON = 0.001f
+        const val SPACE_REACH = 0.28f
+        const val NEIGHBOUR_GAP = 0.5f
     }
 }

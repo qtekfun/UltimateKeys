@@ -150,9 +150,20 @@ class EngineJniTest {
     }
 
     @Test
+    fun aSlipOntoANeighbouringKeyIsCorrected() {
+        assertTrue(engine.suggest(emptyList(), "hrllo", en).any { it.word == "hello" })
+        assertTrue(engine.suggest(emptyList(), "grscias", es).any { it.word == "gracias" })
+    }
+
+    @Test
     fun suggestsCompletionsAndCorrections() {
-        assertTrue(engine.suggest(emptyList(), "hous", en).any { it.word == "house" })
-        assertTrue(engine.suggest(emptyList(), "ola", es).any { it.word == "hola" })
+        assertSuggests("hous", "house", en)
+        assertSuggests("ola", "hola", es)
+    }
+
+    private fun assertSuggests(typed: String, word: String, locale: java.util.Locale) {
+        val words = engine.suggest(emptyList(), typed, locale).map { it.word }
+        assertTrue("$typed suggested $words, not $word", word in words)
     }
 
     @Test

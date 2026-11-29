@@ -5,6 +5,7 @@ package com.qtekfun.ultimatekeys.engine
 
 import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -97,5 +98,14 @@ class KeyboardGeometryTest {
         assertTrue(greek.keys.any { it.codePoint == 'ς'.code })
         val astral = KeyboardGeometry.fromRows(listOf("a\uD835\uDC1Bc"))
         assertEquals(listOf('a'.code, 0x1D41B, 'c'.code), astral.keys.map { it.codePoint })
+    }
+
+    @Test
+    fun `touch points are key centres and accented letters land on their base key`() {
+        val geometry = KeyboardGeometry.fromRows(listOf("qwertyuiop", "asdfghjklñ", "zxcvbnm"))
+        val (xs, ys) = geometry.touchPoints("Qéñ".codePoints().toArray())!!
+        assertEquals(listOf(50, 250, 950), xs.toList())
+        assertEquals(listOf(75, 75, 225), ys.toList())
+        assertNull(geometry.touchPoints("a'".codePoints().toArray()))
     }
 }

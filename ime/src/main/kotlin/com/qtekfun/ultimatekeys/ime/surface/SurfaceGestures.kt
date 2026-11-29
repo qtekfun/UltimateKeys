@@ -28,7 +28,11 @@ data class GestureMetrics(
     val chooserMinCell: Float,
     val chooserHeight: Float,
     /** The least distance between the alternatives strip and the screen edge, like the key margin. */
-    val chooserInset: Float = 0f
+    val chooserInset: Float = 0f,
+    /** How far past its key a finger must slide before the neighbour takes the press. */
+    val hysteresis: Float = 0f,
+    /** Touches this close above the top row still belong to the keys, not to the suggestion bar. */
+    val stripGuard: Float = 0f
 )
 
 /**
@@ -39,6 +43,7 @@ data class GestureMetrics(
 class SurfaceGestures(
     private val controller: KeyboardController,
     private val scope: CoroutineScope,
+    private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MILLI },
     private val publish: (List<PressView>) -> Unit
 ) {
     var geometry: KeyGeometry? = null
@@ -50,6 +55,9 @@ class SurfaceGestures(
 
     /** Entries of the menu that opens on a long press of the language key; empty keeps the picker. */
     var globeMenu: List<String> = emptyList()
+
+    /** Entries of the menu on a long press of the emoji key; empty leaves the key without one. */
+    var emojiMenu: List<String> = emptyList()
 
     /** Whether the private-mode button sits at the left of the suggestion bar. */
     var stripToggleVisible = false
@@ -82,27 +90,23 @@ class SurfaceGestures(
 
     private val presses = LinkedHashMap<Long, Press>()
     private val stripPresses = HashMap<Long, Int>()
+    private var lastTapAt: Long? = null
 
     /** The microphone button in the bottom margin, when there is one. */
     var marginMic: MarginMic? = null
 
     fun down(id: Long, x: Float, y: Float) {
         val geo = geometry ?: return
-        if (marginMic?.contains(x, y) == true) {
-            stripPresses[id] = MARGIN_MIC_SLOT
-            return
-        }
-        if (y < geo.top) {
-            stripPresses[id] = slotAt(x)
-            return
-        }
+        if (downOutsideKeys(geo, id, x, y)) return
         // A finger gliding over the letters owns the keyboard until it lifts: other fingers are ignored.
         if (presses.values.any { it.mode == PressMode.GESTURE }) return
         val placed = geo.keyAt(x, y) ?: return
         val press = Press(placed, x, y)
         press.dragSteps = DragSteps(metrics.dragStep)
         if (gestureAllowed(placed)) {
-            val unit = placed.width * GestureSensitivity.startDistanceUnits(
+            // Right after a tap a quick, slanted tap is far likelier than a glide.
+            val caution = if (typedWithin(GESTURE_CAUTION_MS)) FAST_TYPING_FACTOR else 1f
+            val unit = placed.width * caution * GestureSensitivity.startDistanceUnits(
                 controller.settings.value.gestureSensitivity
             )
             press.capture = GestureCapture(unit).also { it.begin(x, y) }
@@ -118,6 +122,20 @@ class SurfaceGestures(
             is ActionKey -> startActionKey(press, key.action)
         }
         publishState()
+    }
+
+    /** The suggestion bar and the margin microphone. True when the touch is not for the keys. */
+    private fun downOutsideKeys(geo: KeyGeometry, id: Long, x: Float, y: Float): Boolean {
+        // In the middle of typing a touch near the microphone is a missed key, never a wish to dictate.
+        val typing = presses.isNotEmpty() || typedWithin(MIC_GUARD_MS)
+        if (!typing && marginMic?.contains(x, y) == true) {
+            stripPresses[id] = MARGIN_MIC_SLOT
+            return true
+        }
+        if (y >= geo.top - metrics.stripGuard) return false
+        val slot = slotAt(x)
+        if (!(typing && slot == MIC_SLOT)) stripPresses[id] = slot
+        return true
     }
 
     /** A gesture can start only on a letter key of the letters page, with no other finger down. */
@@ -147,6 +165,10 @@ class SurfaceGestures(
                         globeMenu
                     )
                 }
+            }
+
+            KeyAction.EMOJI -> if (emojiMenu.isNotEmpty()) {
+                scheduleLongPress(press) { openMenu(press, emojiMenu) }
             }
 
             else -> Unit
@@ -270,6 +292,9 @@ class SurfaceGestures(
         val next = if (tapping) press.downKey else geometry?.keyAt(x, y) ?: return
         val nextKey = next.key
         if (next == press.key || nextKey !is CharKey) return
+        // A finger that rolls just over the edge, or moves while the other thumb types, means its own key.
+        val edge = metrics.hysteresis * metrics.hysteresis
+        if (!tapping && (presses.size > 1 || press.key.distanceSquaredTo(x, y) < edge)) return
         press.key = next
         press.longPressHandled = false
         scheduleLongPress(press) {
@@ -339,6 +364,7 @@ class SurfaceGestures(
             finishStripPress(slot, x)
             return
         }
+        releaseOlderThan(id)
         val press = presses.remove(id) ?: return
         press.cancelJob()
         if (press.mode == PressMode.GESTURE) {
@@ -348,11 +374,36 @@ class SurfaceGestures(
             }
             slideOntoKey(press)
         }
-        val started = System.nanoTime()
-        val committed = release(press)
-        if (committed) controller.recordLatency(System.nanoTime() - started)
+        commit(press)
         publishState()
     }
+
+    /**
+     * Two thumbs overlap: the second often lifts before the first. The keys must come out in the order they
+     * were pressed, so a finger that lifts first ends every older tap still held down.
+     */
+    private fun releaseOlderThan(id: Long) {
+        if (id !in presses) return
+        presses.keys.takeWhile { it != id }.forEach { older ->
+            val press = presses.getValue(older)
+            if (press.mode == PressMode.NORMAL && !press.longPressHandled) {
+                presses.remove(older)
+                press.cancelJob()
+                commit(press)
+            }
+        }
+    }
+
+    private fun commit(press: Press) {
+        val started = System.nanoTime()
+        if (release(press)) {
+            lastTapAt = clock()
+            controller.recordLatency(System.nanoTime() - started)
+        }
+    }
+
+    private fun typedWithin(millis: Long): Boolean =
+        lastTapAt?.let { clock() - it < millis } == true
 
     fun cancel(id: Long) {
         stripPresses.remove(id)
@@ -440,6 +491,10 @@ class SurfaceGestures(
 
     private companion object {
         const val CHAR_STEPS = 5
+        const val NANOS_PER_MILLI = 1_000_000L
+        const val MIC_GUARD_MS = 900L
+        const val GESTURE_CAUTION_MS = 350L
+        const val FAST_TYPING_FACTOR = 1.8f
         const val TRAIL_POINTS = 48
         val EMPTY_TRAIL = FloatArray(0)
         const val TOGGLE_SLOT = -1
