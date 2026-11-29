@@ -138,6 +138,7 @@
     <string name="opt_tools_shown">Visibles</string>
     <string name="opt_tools_collapsed">Tras un botón</string>
     <string name="opt_tools_hidden">Ocultos</string>
+    <string name="opt_row_compact">[123] [,] [emoji] [espacio] [.] [intro]</string>
     <string name="opt_row_balanced">[123] [globo] [,] [espacio] [.] [emoji] [intro]</string>
     <string name="opt_row_full">[123] [globo] [,] [emoji] [espacio] [.] [intro]</string>
     <string name="opt_row_classic">[123] [globo] [,] [espacio] [.] [intro]</string>
@@ -233,7 +234,7 @@
     <string name="dictation_mic_landscape_hidden">Oculto</string>
     <string name="dictation_mic_landscape_strip">En la barra de sugerencias</string>
     <string name="dictation_mic_landscape_note">En horizontal la pantalla es poco alta, así que el micrófono está oculto por defecto. No cambia dónde está en vertical (eso se elige en el estilo).</string>
-    <string name="dictation_mic_side_note">Dónde está el micrófono bajo las teclas. Muévelo si se solapa con el botón que Android muestra para cambiar de teclado.</string>
+    <string name="dictation_mic_side_note">Se aplica a los estilos con el micrófono bajo las teclas. Dónde está el micrófono bajo las teclas. Muévelo si se solapa con el botón que Android muestra para cambiar de teclado.</string>
     <string name="dictation_language_note">El dictado solo entiende español e inglés por ahora, aunque el teclado escriba en más idiomas. Cambiar de idioma a mitad de frase no es fiable con los modelos pequeños; el modelo Small lo hace mejor.</string>
     <string name="dictation_silence_label">Parar tras silencio</string>
     <string name="dictation_silence_note">Cuánto dura una pausa para que el dictado termine solo.</string>

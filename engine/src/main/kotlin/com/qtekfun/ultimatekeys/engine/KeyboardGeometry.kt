@@ -3,6 +3,7 @@
 
 package com.qtekfun.ultimatekeys.engine
 
+import java.text.Normalizer
 import java.util.Locale
 import kotlin.math.max
 
@@ -28,6 +29,26 @@ data class KeyboardGeometry(val width: Int, val height: Int, val keys: List<KeyR
     val mostCommonKeyHeight: Int get() = keys.groupingBy {
         it.height
     }.eachCount().maxBy { it.value }.key
+
+    /**
+     * Where a finger typing [input] would have landed: the centre of each letter's key, so that the engine
+     * weighs the keys around it. An accented letter lands on its base letter. Null when a character has no
+     * key at all (the engine then matches the characters alone).
+     */
+    fun touchPoints(input: IntArray): Pair<IntArray, IntArray>? {
+        val byCodePoint = keys.associateBy { it.codePoint }
+        val hits = input.map { codePoint ->
+            val lower = Character.toLowerCase(codePoint)
+            byCodePoint[lower] ?: byCodePoint[baseLetter(lower)] ?: return null
+        }
+        return IntArray(hits.size) { hits[it].x + hits[it].width / 2 } to
+            IntArray(hits.size) { hits[it].y + hits[it].height / 2 }
+    }
+
+    private fun baseLetter(codePoint: Int): Int = Normalizer.normalize(
+        String(Character.toChars(codePoint)),
+        Normalizer.Form.NFD
+    ).codePointAt(0)
 
     /**
      * For every grid cell, the code points of the keys near it, nearest first, padded with

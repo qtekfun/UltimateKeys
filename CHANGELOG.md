@@ -9,6 +9,20 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- New default bottom row: ?123, comma, emoji, a long space bar, period and enter. Hold the emoji key for settings, keyboards, languages and switching language; the previous rows stay available in the style editor.
+- The dictation microphone now sits at the right of the suggestion bar instead of under the keys, where thumbs aiming at the bottom row set it off. Styles can still put it under the keys.
+- Key presses vibrate with a short tick instead of a 12 ms buzz; the intensity setting still applies.
+
+### Fixed
+
+- Fast typing with two thumbs no longer swaps letters: keys come out in the order they were pressed.
+- A finger that rolls just past the edge of its key keeps that key.
+- A touch on the inner edge of a key beside the space bar types a space.
+- The microphone ignores touches while you are typing, and a tap right after another one is less likely to be read as a glide.
+- Autocorrection now takes neighbouring keys into account, so slips such as a letter typed one key over get corrected.
+
 ## [1.6.4] - 2026-11-23
 
 ### Changed

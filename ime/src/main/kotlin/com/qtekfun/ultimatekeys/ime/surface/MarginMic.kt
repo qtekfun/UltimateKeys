@@ -15,13 +15,19 @@ data class MarginMic(val left: Float, val top: Float, val right: Float, val bott
     /** The icon is as tall as half the margin. */
     val iconSize: Float get() = (bottom - top) * ICON_RATIO
 
-    fun contains(x: Float, y: Float): Boolean = containsX(x) && y >= top && y <= bottom
+    /**
+     * Whether a touch asks for dictation. The strip just under the keys does not count: thumbs aiming at the
+     * bottom row often land there, and they must type.
+     */
+    fun contains(x: Float, y: Float): Boolean =
+        containsX(x) && y >= top + (bottom - top) * KEY_REACH && y <= bottom
 
     fun containsX(x: Float): Boolean = x >= left && x <= right
 
     companion object {
         private const val ICON_RATIO = 0.5f
         private const val WIDTH_RATIO = 1.6f
+        private const val KEY_REACH = 0.35f
 
         /** [of] when [enabled], otherwise null. */
         fun forSurface(

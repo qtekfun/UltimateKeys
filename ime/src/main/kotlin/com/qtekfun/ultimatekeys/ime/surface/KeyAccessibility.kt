@@ -214,7 +214,15 @@ object KeyAccessibility {
                 )
             )
 
-            KeyAction.EMOJI -> Spoken(labels.emoji, target)
+            KeyAction.EMOJI -> Spoken(
+                labels.emoji,
+                target,
+                actions = listOf(
+                    A11yAction(labels.keyboardPicker, A11yTarget.KeyboardPicker),
+                    A11yAction(labels.openLanguages, A11yTarget.OpenLanguages),
+                    A11yAction(labels.openSettings, A11yTarget.OpenSettings)
+                )
+            )
 
             KeyAction.MIC -> Spoken(labels.dictate, target)
 

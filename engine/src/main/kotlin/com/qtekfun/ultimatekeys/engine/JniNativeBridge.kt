@@ -3,6 +3,8 @@
 
 package com.qtekfun.ultimatekeys.engine
 
+import java.util.concurrent.ConcurrentHashMap
+
 /**
  * [NativeBridge] over the real JNI. Only array plumbing lives here; decisions belong to
  * [AospSuggestionEngine]. Covered by on-device tests, not by JVM unit tests.
@@ -19,6 +21,8 @@ internal object JniNativeBridge : NativeBridge {
     private const val OPTIONS_SIZE = 5
     private const val FULL_LOCALE_WEIGHT_IN_THOUSANDS = 1000
     private const val NOT_A_TOKEN = 0
+
+    private val geometries = ConcurrentHashMap<Long, KeyboardGeometry>()
 
     override fun openDictionary(
         path: String,
@@ -49,7 +53,7 @@ internal object JniNativeBridge : NativeBridge {
 
     override fun newProximityInfo(geometry: KeyboardGeometry): Long {
         val keys = geometry.keys
-        return NativeEngine.setProximityInfoNative(
+        val handle = NativeEngine.setProximityInfoNative(
             displayWidth = geometry.width,
             displayHeight = geometry.height,
             gridWidth = KeyboardGeometry.GRID_WIDTH,
@@ -68,10 +72,14 @@ internal object JniNativeBridge : NativeBridge {
             sweetSpotCenterYs = null,
             sweetSpotRadii = null
         )
+        geometries[handle] = geometry
+        return handle
     }
 
-    override fun releaseProximityInfo(proximityInfo: Long) =
+    override fun releaseProximityInfo(proximityInfo: Long) {
+        geometries.remove(proximityInfo)
         NativeEngine.releaseProximityInfoNative(proximityInfo)
+    }
 
     @Suppress("LongMethod")
     override fun suggest(
@@ -84,6 +92,8 @@ internal object JniNativeBridge : NativeBridge {
         val input = composing.codePoints().toArray()
         if (input.size > MAX_WORD_LENGTH) return emptyList()
         val (prevWords, prevIsBeginning) = encodeContext(context)
+        // Without coordinates the engine looks at no neighbouring key, so a slip ("hrllo") is not corrected.
+        val points = geometries[proximityInfo]?.touchPoints(input)
         val options = IntArray(OPTIONS_SIZE).also {
             it[OPTION_BLOCK_OFFENSIVE] = 1
             it[OPTION_WEIGHT_FOR_LOCALE] = FULL_LOCALE_WEIGHT_IN_THOUSANDS
@@ -96,8 +106,8 @@ internal object JniNativeBridge : NativeBridge {
             dict = dictionary,
             proximityInfo = proximityInfo,
             traverseSession = session,
-            xCoordinates = IntArray(input.size) { NOT_A_COORDINATE },
-            yCoordinates = IntArray(input.size) { NOT_A_COORDINATE },
+            xCoordinates = points?.first ?: IntArray(input.size) { NOT_A_COORDINATE },
+            yCoordinates = points?.second ?: IntArray(input.size) { NOT_A_COORDINATE },
             times = IntArray(input.size),
             pointerIds = IntArray(input.size),
             inputCodePoints = input,

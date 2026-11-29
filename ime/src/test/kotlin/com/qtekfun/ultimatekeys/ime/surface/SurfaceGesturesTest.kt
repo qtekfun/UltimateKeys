@@ -15,6 +15,11 @@ import com.qtekfun.ultimatekeys.ime.logic.ShiftState
 import com.qtekfun.ultimatekeys.layouts.ActionKey
 import com.qtekfun.ultimatekeys.layouts.CharKey
 import com.qtekfun.ultimatekeys.layouts.KeyAction
+import com.qtekfun.ultimatekeys.layouts.KeyRow
+import com.qtekfun.ultimatekeys.layouts.KeyboardLayout
+import com.qtekfun.ultimatekeys.style.BottomRowArrangement
+import com.qtekfun.ultimatekeys.style.BottomRowStyle
+import com.qtekfun.ultimatekeys.style.Style
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -28,6 +33,12 @@ import org.junit.jupiter.api.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SurfaceGesturesTest {
+    private companion object {
+        val CLASSIC_ROW = Style(
+            bottomRow = BottomRowStyle(BottomRowArrangement.SYMBOLS_GLOBE_COMMA_SPACE_PERIOD_ENTER)
+        )
+    }
+
     private class Rig(
         scope: TestScope,
         text: String = "",
@@ -49,7 +60,9 @@ class SurfaceGesturesTest {
             openLanguages = { languagesShown++ }
         ) { pickerShown++ }
         var last: List<PressView> = emptyList()
-        val gestures = SurfaceGestures(controller, scope.backgroundScope) { last = it }
+        var now = 10_000L
+        val gestures =
+            SurfaceGestures(controller, scope.backgroundScope, { now }) { last = it }
         val geometry: KeyGeometry
 
         init {
@@ -61,7 +74,8 @@ class SurfaceGesturesTest {
             )
             scope.runCurrent()
             geometry = KeyGeometry(
-                controller.layoutFor(Page.LETTERS, controller.settings.value),
+                // The row with a language key, which the default one leaves to the emoji key's menu.
+                controller.layoutFor(Page.LETTERS, controller.settings.value, CLASSIC_ROW),
                 width = 1000f,
                 rowHeight = 100f,
                 gapX = 4f,
@@ -121,6 +135,77 @@ class SurfaceGesturesTest {
         r.gestures.move(1, j.centerX, y)
         r.gestures.up(1)
         assertEquals("j", r.editor.text.toString())
+    }
+
+    @Test
+    fun `overlapping fingers type in the order they were pressed`() = runTest {
+        val r = Rig(this)
+        val a = r.key("a")
+        val b = r.key("b")
+        r.gestures.down(1, a.centerX, a.top + 10)
+        r.gestures.down(2, b.centerX, b.top + 10)
+        r.gestures.up(2)
+        r.gestures.up(1)
+        assertEquals("ab", r.editor.text.toString())
+    }
+
+    @Test
+    fun `a roll just over the edge keeps the key`() = runTest {
+        val r = Rig(this)
+        r.gestures.metrics = r.gestures.metrics.copy(slop = 5f, hysteresis = 20f)
+        val h = r.key("h")
+        val y = (h.top + h.bottom) / 2
+        r.gestures.down(1, h.right - 2f, y)
+        r.gestures.move(1, h.right + 12f, y)
+        r.gestures.up(1)
+        assertEquals("h", r.editor.text.toString())
+    }
+
+    @Test
+    fun `the space bar reaches into the keys beside it`() = runTest {
+        val r = Rig(this)
+        val space = r.key(KeyAction.SPACE)
+        val period = r.key(".")
+        val y = (period.top + period.bottom) / 2
+        assertEquals(space, r.geometry.keyAt(period.left + period.width * 0.2f, y))
+        assertEquals(period, r.geometry.keyAt(period.centerX, y))
+        val comma = r.key(",")
+        assertEquals(space, r.geometry.keyAt(comma.right - comma.width * 0.2f, y))
+        assertEquals(comma, r.geometry.keyAt(comma.centerX, y))
+    }
+
+    @Test
+    fun `right after typing a touch on the microphone margin types instead`() = runTest {
+        val r = Rig(this)
+        val bottom = r.geometry.top + r.geometry.height
+        r.gestures.marginMic = MarginMic.of(1000f, bottom, bottom + 100f)
+        r.tap(1, r.key("h"))
+        r.now += 200
+        r.gestures.down(2, 20f, bottom + 80f)
+        assertEquals(1, r.last.size)
+        r.gestures.cancelAll()
+        r.now += 2_000
+        r.gestures.down(3, 20f, bottom + 80f)
+        assertTrue(r.last.isEmpty())
+    }
+
+    @Test
+    fun `holding the emoji key opens its menu and sliding picks an entry`() = runTest {
+        val r = Rig(this)
+        r.gestures.emojiMenu = listOf("Settings", "Keyboards", "Languages")
+        r.gestures.geometry = KeyGeometry(
+            KeyboardLayout("emoji", "es", listOf(KeyRow(listOf(ActionKey(KeyAction.EMOJI))))),
+            width = 1000f,
+            rowHeight = 100f,
+            top = 100f
+        )
+        r.gestures.down(1, 500f, 150f)
+        advanceTimeBy(350)
+        runCurrent()
+        val chooser = r.last.single().chooser!!
+        r.gestures.move(1, chooser.left + 1f, 150f)
+        r.gestures.up(1)
+        assertEquals(1, r.settingsShown)
     }
 
     @Test

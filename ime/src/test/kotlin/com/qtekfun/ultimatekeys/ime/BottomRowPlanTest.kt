@@ -18,15 +18,14 @@ class BottomRowPlanTest {
         BottomRowPlan.slots(BottomRowStyle(arrangement, mic), f)
 
     @Test
-    fun `the default balances the space bar with two keys on each side`() {
+    fun `the default has few keys and a long space bar`() {
         assertEquals(
             listOf(
                 BottomSlot.SWITCH,
-                BottomSlot.GLOBE,
                 BottomSlot.COMMA,
+                BottomSlot.EMOJI,
                 BottomSlot.SPACE,
                 BottomSlot.PERIOD,
-                BottomSlot.EMOJI,
                 BottomSlot.ENTER
             ),
             BottomRowPlan.slots(BottomRowStyle(), all.copy(voice = false))

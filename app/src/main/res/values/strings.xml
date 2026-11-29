@@ -138,6 +138,7 @@
     <string name="opt_tools_shown">Shown</string>
     <string name="opt_tools_collapsed">Behind a button</string>
     <string name="opt_tools_hidden">Hidden</string>
+    <string name="opt_row_compact">[123] [,] [emoji] [space] [.] [enter]</string>
     <string name="opt_row_balanced">[123] [globe] [,] [space] [.] [emoji] [enter]</string>
     <string name="opt_row_full">[123] [globe] [,] [emoji] [space] [.] [enter]</string>
     <string name="opt_row_classic">[123] [globe] [,] [space] [.] [enter]</string>
@@ -233,7 +234,7 @@
     <string name="dictation_mic_landscape_hidden">Hidden</string>
     <string name="dictation_mic_landscape_strip">In the suggestion strip</string>
     <string name="dictation_mic_landscape_note">Held sideways the screen is short, so the microphone is hidden by default. This does not change where it sits upright (that is in the style).</string>
-    <string name="dictation_mic_side_note">Where the microphone sits under the keys. Move it if it overlaps the button Android shows to switch keyboards.</string>
+    <string name="dictation_mic_side_note">Applies to styles with the microphone under the keys. Where the microphone sits under the keys. Move it if it overlaps the button Android shows to switch keyboards.</string>
     <string name="dictation_language_note">Dictation understands Spanish and English only for now, whichever languages the keyboard writes in. Switching language in the middle of a sentence is unreliable with small models; the Small model copes better.</string>
     <string name="dictation_silence_label">Stop after silence</string>
     <string name="dictation_silence_note">How long a pause ends the dictation by itself.</string>
