@@ -9,6 +9,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-11-29
+
 ### Changed
 
 - New default bottom row: ?123, comma, emoji, a long space bar, period and enter. Hold the emoji key for settings, keyboards, languages and switching language; the previous rows stay available in the style editor.
