@@ -9,6 +9,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- The bottom row no longer sits under the system bar with the hide keyboard and switch keyboard buttons when gesture navigation is on.
+
 ## [1.7.0] - 2026-11-29
 
 ### Changed
