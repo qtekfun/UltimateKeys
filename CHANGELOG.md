@@ -9,6 +9,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-25
+
 ### Fixed
 
 - The bottom row no longer sits under the system bar with the hide keyboard and switch keyboard buttons when gesture navigation is on.
@@ -292,7 +294,9 @@ First build of the project: an empty keyboard app with the full build, test and 
 
 - Two builds: `full` (no network permission) and `lite`.
 
-[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.4...HEAD
+[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.0...v1.7.1
+[1.7.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.4...v1.7.0
 [1.6.4]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.1...v1.6.2
