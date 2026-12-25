@@ -24,6 +24,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -109,10 +110,12 @@ fun UkSliderRow(
         if (subtitle != null) {
             Text(subtitle, style = UkTheme.typography.footnote, color = colors.secondaryLabel)
         }
+        val state = remember(range) { SliderState(value, trackRange = range) }
+        // Written before the slider reads it in this composition, so it is not a backwards write.
+        if (state.value != value) state.value = value
         Slider(
-            value = value,
+            state = state,
             onValueChange = onChange,
-            valueRange = range,
             modifier = Modifier.fillMaxWidth().heightIn(min = UkSize.minTouch),
             colors = SliderDefaults.colors(
                 thumbColor = colors.tint,
