@@ -1,0 +1,1 @@
+La fila inferior ya no queda debajo de la barra del sistema con los botones de ocultar y cambiar de teclado al usar la navegación por gestos.
