@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -247,7 +247,7 @@ fun KeyboardSurface(controller: KeyboardController, modifier: Modifier = Modifie
         modifier = modifier
             .fillMaxWidth()
             .background(style.background)
-            .navigationBarsPadding()
+            .windowInsetsPadding(KeyboardInsets.current())
             .displayCutoutPadding()
     ) {
         val totalHeight = keysHeightDp.dp
