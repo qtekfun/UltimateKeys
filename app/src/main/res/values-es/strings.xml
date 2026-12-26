@@ -298,4 +298,5 @@
     <string name="backup_error_too_large">Esa copia es demasiado grande.</string>
     <string name="backup_error_invalid">El archivo de copia está dañado.</string>
     <string name="backup_error_write">No se pudo guardar la copia.</string>
+    <string name="launcher_name">Teclado</string>
 </resources>
