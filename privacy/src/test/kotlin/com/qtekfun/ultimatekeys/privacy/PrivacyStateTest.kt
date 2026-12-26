@@ -85,6 +85,18 @@ class PrivacyStateTest {
     }
 
     @Test
+    fun `a locked phone is always private and cannot be switched off`() {
+        val state = PrivacyState()
+        state.onStartInput(text, 0, locked = true)
+        assertEquals(PrivacyDecision(true, PrivacyReason.LOCKED), state.state.value)
+        assertFalse(state.canToggle)
+        state.toggleManual()
+        state.onKeyboardClosed()
+        state.onStartInput(text, 0)
+        assertFalse(state.isPrivate, "unlocked: back to normal")
+    }
+
+    @Test
     fun `closing the keyboard forgets the field`() {
         val state = PrivacyState()
         state.onStartInput(password, 0)

@@ -351,6 +351,7 @@ enum class ToolIcons {
     @SerialName("shown")
     SHOWN,
 
+    /** From older styles: the same as [HIDDEN], with a private-mode button if no key has its menu. */
     @SerialName("collapsed")
     COLLAPSED,
 

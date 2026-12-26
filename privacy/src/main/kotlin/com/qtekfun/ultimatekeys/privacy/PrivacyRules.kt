@@ -5,6 +5,9 @@ package com.qtekfun.ultimatekeys.privacy
 
 /** Why private mode is on. */
 enum class PrivacyReason {
+    /** The phone is locked: whoever is typing may not be its owner. */
+    LOCKED,
+
     /** The app asked the keyboard not to learn (`IME_FLAG_NO_PERSONALIZED_LEARNING`), e.g. incognito tabs. */
     NO_PERSONALIZED_LEARNING,
 

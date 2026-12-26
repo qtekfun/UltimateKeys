@@ -1,0 +1,3 @@
+- The incognito icon now shows only while private mode is on; before, it was there in every app.
+- To turn it on, hold the emoji or language key and choose Private mode.
+- With the phone locked, the keyboard does not show what you copied and does not learn.

@@ -98,7 +98,7 @@ fun KeyboardPreview(
                 StripState(
                     content.suggestions,
                     content.private,
-                    content.showToggle,
+                    content.showToggle && PrivateButton.isShown(style, content.private),
                     showMic = content.features.voice &&
                         style.bottomRow.micPlacement == MicPlacement.SUGGESTION_BAR,
                     showTools = content.showToggle &&

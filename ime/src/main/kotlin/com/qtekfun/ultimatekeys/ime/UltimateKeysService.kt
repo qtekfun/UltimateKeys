@@ -3,6 +3,7 @@
 
 package com.qtekfun.ultimatekeys.ime
 
+import android.app.KeyguardManager
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
@@ -216,7 +217,8 @@ class UltimateKeysService :
         super.onStartInputView(info, restarting)
         ScreenProfileTracker.refresh(this)
         moveTo(Lifecycle.State.RESUMED)
-        controller.privacy.onStartInput(info.inputType, info.imeOptions)
+        val locked = getSystemService(KeyguardManager::class.java)?.isDeviceLocked == true
+        controller.privacy.onStartInput(info.inputType, info.imeOptions, locked)
         val ic = currentInputConnection ?: return
         controller.logic.onStartInput(
             AndroidEditorConnection(ic),

@@ -436,10 +436,10 @@ private fun UkGroupScope.barRows(style: Style, onChange: (Style) -> Unit) {
             opt(BarLayout.SCROLLING_LIST, R.string.opt_bar_list)
         )
     }
-    choiceOf(R.string.ctl_tool_icons, s.toolIcons, { set(s.copy(toolIcons = it)) }) {
+    val tools = if (s.toolIcons == ToolIcons.SHOWN) ToolIcons.SHOWN else ToolIcons.HIDDEN
+    choiceOf(R.string.ctl_tool_icons, tools, { set(s.copy(toolIcons = it)) }) {
         listOf(
             opt(ToolIcons.SHOWN, R.string.opt_tools_shown),
-            opt(ToolIcons.COLLAPSED, R.string.opt_tools_collapsed),
             opt(ToolIcons.HIDDEN, R.string.opt_tools_hidden)
         )
     }

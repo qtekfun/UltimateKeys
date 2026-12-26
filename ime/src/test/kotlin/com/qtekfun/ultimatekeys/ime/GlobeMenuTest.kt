@@ -7,6 +7,8 @@ import com.qtekfun.ultimatekeys.core.FakeSettingsRepository
 import com.qtekfun.ultimatekeys.ime.logic.InputLogic
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class GlobeMenuTest {
@@ -25,5 +27,21 @@ class GlobeMenuTest {
         controller.onGlobeMenu(GLOBE_MENU_KEYBOARDS)
         controller.onGlobeMenu(-1)
         assertEquals(listOf("settings", "picker"), calls)
+    }
+
+    @Test
+    fun `the menu turns private mode on and off`() = runTest {
+        val controller = KeyboardController(
+            logic = InputLogic(),
+            repository = FakeSettingsRepository(),
+            scope = backgroundScope,
+            feedback = null,
+            openSettings = {},
+            showImePicker = {}
+        )
+        controller.onGlobeMenu(GLOBE_MENU_PRIVATE)
+        assertTrue(controller.privacy.isPrivate)
+        controller.onGlobeMenu(GLOBE_MENU_PRIVATE)
+        assertFalse(controller.privacy.isPrivate)
     }
 }

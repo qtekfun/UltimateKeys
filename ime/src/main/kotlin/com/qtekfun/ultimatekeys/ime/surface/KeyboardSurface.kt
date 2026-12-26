@@ -87,7 +87,8 @@ fun KeyboardSurface(controller: KeyboardController, modifier: Modifier = Modifie
     val globeMenu = listOf(
         stringResource(R.string.globe_menu_settings),
         stringResource(R.string.globe_menu_keyboards),
-        stringResource(R.string.globe_menu_languages)
+        stringResource(R.string.globe_menu_languages),
+        stringResource(R.string.private_mode_name)
     )
     val screenReader = rememberAccessibilityActive()
     val panelKind by controller.panels.kind.collectAsState()
@@ -186,7 +187,7 @@ fun KeyboardSurface(controller: KeyboardController, modifier: Modifier = Modifie
             )
         }
 
-    val showToggle = privacy.isPrivate || activeStyle.suggestionBar.toolIcons != ToolIcons.HIDDEN
+    val showToggle = PrivateButton.isShown(activeStyle, privacy.isPrivate)
     val showMic = keyFeatures.voice &&
         activeStyle.bottomRow.micPlacement == MicPlacement.SUGGESTION_BAR
     val dictation = controller.dictation

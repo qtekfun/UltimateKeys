@@ -67,6 +67,7 @@
     <string name="panel_clear_all">Clear all</string>
     <string name="panel_clipboard_empty">Nothing copied yet</string>
     <string name="panel_clipboard_off">Clipboard history is off. Turn it on in the settings.</string>
+    <string name="panel_clipboard_locked">Unlock the phone to see what you copied</string>
     <string name="panel_clipboard_private">Private mode is on: new copies are not saved</string>
     <string name="panel_pin">Pin</string>
     <string name="panel_unpin">Unpin</string>

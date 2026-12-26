@@ -136,7 +136,6 @@
     <string name="opt_bar_three">Tres con separadores</string>
     <string name="opt_bar_list">Lista desplazable</string>
     <string name="opt_tools_shown">Visibles</string>
-    <string name="opt_tools_collapsed">Tras un botón</string>
     <string name="opt_tools_hidden">Ocultos</string>
     <string name="opt_row_compact">[123] [,] [emoji] [espacio] [.] [intro]</string>
     <string name="opt_row_balanced">[123] [globo] [,] [espacio] [.] [emoji] [intro]</string>
