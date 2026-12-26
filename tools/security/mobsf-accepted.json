@@ -1,0 +1,8 @@
+{
+  "high": {
+    "certificate: Missing Code Signing certificate": "CI scans the release build before it is signed; the release workflow signs it."
+  },
+  "permission": {
+    "android.permission.RECORD_AUDIO": "Voice typing, done on the phone; asked for the first time it is used."
+  }
+}
