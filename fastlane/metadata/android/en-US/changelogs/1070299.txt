@@ -1,0 +1,1 @@
+The icon on the home screen now says Keyboard. The app keeps its full name, UltimateKeys, in the system settings and inside the app.
