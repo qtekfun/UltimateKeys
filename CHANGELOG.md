@@ -9,6 +9,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.4] - 2026-12-26
+
+### Changed
+- The name under the icon follows the phone's language: Teclado in Spanish.
+
 ## [1.7.3] - 2026-12-26
 
 ### Changed
@@ -304,7 +309,8 @@ First build of the project: an empty keyboard app with the full build, test and 
 
 - Two builds: `full` (no network permission) and `lite`.
 
-[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.3...HEAD
+[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.4...HEAD
+[1.7.4]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.3...v1.7.4
 [1.7.3]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.0...v1.7.1
