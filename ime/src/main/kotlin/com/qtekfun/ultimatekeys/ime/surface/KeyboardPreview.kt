@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatekeys.ime.BottomRowPlan
 import com.qtekfun.ultimatekeys.ime.logic.EnterKind
 import com.qtekfun.ultimatekeys.ime.logic.KeyboardState
+import com.qtekfun.ultimatekeys.ime.logic.Page
 import com.qtekfun.ultimatekeys.layouts.BottomRow
 import com.qtekfun.ultimatekeys.layouts.LayoutRepository
 import com.qtekfun.ultimatekeys.style.MicPlacement
@@ -44,11 +45,18 @@ fun KeyboardPreview(
     val surface = remember(style, dark) { SurfaceStyle.resolve(style, dark) }
     val renderer = remember(context) { SurfaceRenderer(FontCatalog(context.assets)) }
     renderer.locale = content.locale
-    val layout = remember(content.layoutId, content.numberRow, style.bottomRow) {
-        BottomRow.apply(
-            LayoutRepository.pages(content.layoutId, content.numberRow).letters,
-            BottomRowPlan.slots(style.bottomRow, content.features)
-        )
+    val uniform = SurfaceSpec.hasUniformRows(content.page)
+    val layout = remember(content.layoutId, content.page, content.numberRow, style.bottomRow) {
+        when (content.page) {
+            Page.NUMERIC -> LayoutRepository.load("numeric")
+
+            Page.PHONE -> LayoutRepository.load("phone")
+
+            else -> BottomRow.apply(
+                LayoutRepository.pages(content.layoutId, content.numberRow).letters,
+                BottomRowPlan.slots(style.bottomRow, content.features)
+            )
+        }
     }
     var widthPx by remember { mutableFloatStateOf(0f) }
     val rowDp = SurfaceSpec.rowDp(content.heightPercent)
@@ -71,7 +79,8 @@ fun KeyboardPreview(
             density.density,
             content.heightPercent,
             style,
-            content.numberRow
+            content.numberRow,
+            uniform = uniform
         )
     }
     val micInMargin = SurfaceSpec.micInMargin(content.features.voice, style)
@@ -81,7 +90,8 @@ fun KeyboardPreview(
         0,
         style,
         content.numberRow,
-        micInMargin
+        micInMargin,
+        uniform
     )
     Box(modifier.fillMaxWidth().background(surface.background)) {
         Canvas(

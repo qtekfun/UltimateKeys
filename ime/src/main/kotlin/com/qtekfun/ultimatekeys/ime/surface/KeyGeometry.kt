@@ -49,7 +49,9 @@ class KeyGeometry(
     /** Extra width (0.2 = 20%) of a letter at either end of a row, to make it easier to hit. */
     edgeBoost: Float = 0f,
     /** Empty space in the middle of every row that has enough keys, for a split keyboard (0 = one block). */
-    splitGap: Float = 0f
+    splitGap: Float = 0f,
+    /** The keys of all rows share their columns, also when one column holds two keys (number pads). */
+    columns: Boolean = false
 ) {
     val keys: List<PlacedKey>
     val height: Float = layout.rows.indices.sumOf {
@@ -75,7 +77,11 @@ class KeyGeometry(
             var x = sideInset + gapX / 2f
             items.forEachIndexed { i, item ->
                 if (i == splitAt) x += rowGap
-                val w = available * item.weight / totalWeight
+                val w = if (columns) {
+                    (available + gapX * items.size) * item.weight / totalWeight - gapX
+                } else {
+                    available * item.weight / totalWeight
+                }
                 placed += PlacedKey(
                     item.key,
                     x,
@@ -110,6 +116,7 @@ class KeyGeometry(
     /**
      * The space bar is by far the most typed of the bottom row, so its touch area reaches a little into the
      * keys at its sides: a thumb that lands there means a space much more often than a period.
+     * Not on the number pads, where space is a key like the others and would take taps from the digits.
      */
     private fun spaceReaching(hit: PlacedKey, x: Float): PlacedKey {
         if (hit.isSpace) return hit
@@ -117,7 +124,8 @@ class KeyGeometry(
         val space = keys.firstOrNull { other ->
             val fromLeft = hit.isNextTo(other.right, hit.left) && x < hit.left + reach
             val fromRight = hit.isNextTo(hit.right, other.left) && x > hit.right - reach
-            other.isSpace && other.top == hit.top && (fromLeft || fromRight)
+            other.isSpace && other.width > hit.width && other.top == hit.top &&
+                (fromLeft || fromRight)
         }
         return space ?: hit
     }

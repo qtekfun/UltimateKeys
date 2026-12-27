@@ -1,0 +1,2 @@
+- The number and phone keyboards are now a plain grid: digits together, with space, delete and enter in a column on the right.
+- On the phone keyboard, hold + for - ( and ), hold * for a pause and # for a wait.

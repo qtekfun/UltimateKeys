@@ -378,7 +378,10 @@ class SurfaceRenderer(private val fonts: FontProvider = SystemFonts) {
 
             KeyAction.ENTER -> drawEnter(scope, placed, state.enterKind, ink, labels, dimens, unit)
 
-            KeyAction.SPACE -> if (labels.spaceIsLanguage) {
+            // A narrow space key, as on the number pads, has a drawing: no name fits there.
+            KeyAction.SPACE -> if (key.label != null) {
+                KeyIcons.space(scope, cx, cy, unit, ink)
+            } else if (labels.spaceIsLanguage) {
                 val size = fitted(labels.space, small, placed.width * SPACE_FIT)
                 drawText(scope, labels.space, cx, middle(capHeight, cy, size), size, hintInk)
             } else {

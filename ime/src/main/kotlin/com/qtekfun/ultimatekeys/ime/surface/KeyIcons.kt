@@ -60,6 +60,17 @@ internal object KeyIcons {
         scope.drawLine(ink, Offset(x - d, cy + d), Offset(x + d, cy - d), unit * STROKE)
     }
 
+    /** The space bar's usual sign: a line with its ends turned up. */
+    fun space(scope: DrawScope, cx: Float, cy: Float, unit: Float, ink: Color) {
+        val p = Path().apply {
+            moveTo(cx - unit * 0.6f, cy)
+            lineTo(cx - unit * 0.6f, cy + unit * 0.3f)
+            lineTo(cx + unit * 0.6f, cy + unit * 0.3f)
+            lineTo(cx + unit * 0.6f, cy)
+        }
+        scope.drawPath(p, ink, style = Stroke(width = unit * STROKE))
+    }
+
     fun globe(scope: DrawScope, cx: Float, cy: Float, unit: Float, ink: Color) {
         val r = unit * 0.5f
         val stroke = Stroke(width = unit * STROKE)

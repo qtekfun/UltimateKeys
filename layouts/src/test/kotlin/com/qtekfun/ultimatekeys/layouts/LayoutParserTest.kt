@@ -103,4 +103,24 @@ class LayoutParserTest {
             assertEquals(1, widths.distinct().size, "$id rows: $widths")
         }
     }
+
+    @Test
+    fun `number and phone pads keep the digits in a grid with delete above enter`() {
+        listOf("numeric", "phone").forEach { id ->
+            val rows = LayoutRepository.load(id).rows.map { it.keys }
+            assertEquals(4, rows.size, id)
+            listOf("123", "456", "789").forEachIndexed { row, digits ->
+                assertEquals(
+                    digits.map { it.toString() },
+                    rows[row].take(3).map { (it as CharKey).label }
+                )
+            }
+            // The 0 is under the 8: as much width before one as before the other.
+            val zero = rows[3].takeWhile { (it as? CharKey)?.label != "0" }
+            assertEquals(1.0, zero.sumOf { it.width.toDouble() }, id)
+            assertEquals(KeyAction.SPACE, (rows[1].last() as ActionKey).action)
+            assertEquals(KeyAction.DELETE, (rows[2].last() as ActionKey).action)
+            assertEquals(KeyAction.ENTER, (rows[3].last() as ActionKey).action)
+        }
+    }
 }

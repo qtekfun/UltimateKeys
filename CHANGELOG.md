@@ -9,6 +9,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-27
+
+### Fixed
+- The number and phone keyboards are now a plain grid: digits together with the 0 under the 8, and one column on the right with a sign, space, delete and enter.
+
+### Changed
+- On the phone keyboard, hold + for - ( and ), hold * for a pause (,) and hold # for a wait (;).
+
 ## [1.7.5] - 2026-12-27
 
 ### Security

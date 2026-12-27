@@ -7,6 +7,7 @@ import com.qtekfun.ultimatekeys.layouts.ActionKey
 import com.qtekfun.ultimatekeys.layouts.CharKey
 import com.qtekfun.ultimatekeys.layouts.KeyAction
 import com.qtekfun.ultimatekeys.layouts.LayoutParser
+import com.qtekfun.ultimatekeys.layouts.LayoutRepository
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
@@ -110,5 +111,20 @@ class SurfaceLogicTest {
         assertTrue(boosted.keys[2].width < plain.keys[2].width)
         val row = boosted.keys.filter { it.top < 50f }
         assertEquals(400f, row.sumOf { it.width.toDouble() }.toFloat(), 0.01f)
+    }
+
+    @Test
+    fun `on the number pads space takes no taps from the digits and the columns line up`() {
+        listOf("numeric", "phone").forEach { id ->
+            val pad = LayoutRepository.load(id)
+            val g = SurfaceSpec.geometry(pad, 380f, 1f, 100, edgeBoostPercent = 50, uniform = true)
+            val six = g.keys.first { (it.key as? CharKey)?.label == "6" }
+            val y = six.top + six.height / 2f
+            assertEquals("6", (g.keyAt(six.right - 1f, y)?.key as CharKey).label, id)
+            val centers = listOf("2", "5", "8", "0").map { digit ->
+                g.keys.first { (it.key as? CharKey)?.label == digit }.centerX
+            }
+            centers.forEach { assertEquals(centers[0], it, 0.5f, id) }
+        }
     }
 }
