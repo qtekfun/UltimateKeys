@@ -55,6 +55,16 @@ jobs:
           path: ~/.gradle/ultimatekeys-models
           key: bundled-model-base-422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
 
+      # Robolectric downloads its Android jars while the tests run, outside Gradle's cache, and Maven
+      # Central sometimes refuses them. A partial match is still useful: only what is missing gets
+      # downloaded.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-${{ runner.os }}-
+
       - name: Check and build
         run: ./gradlew check assembleDebug
 
