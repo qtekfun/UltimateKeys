@@ -1,0 +1,2 @@
+- Los teclados de números y de teléfono ahora son una cuadrícula sencilla: los números juntos, y espacio, borrar e Intro en una columna a la derecha.
+- En el de teléfono, mantén + para - ( y ), * para una pausa y # para una espera.

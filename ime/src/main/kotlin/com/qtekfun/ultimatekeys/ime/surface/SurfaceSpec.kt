@@ -116,7 +116,9 @@ object SurfaceSpec {
         top = style.suggestionBar.heightDp * density,
         rowScales = rowScales(style, layout.rows.size, numberRow, uniform),
         sideInset = sideMarginDp * density + extraSidePx,
-        edgeBoost = edgeBoostPercent / PERCENT,
-        splitGap = splitGapPx
+        // Wider keys at the edges would break the columns of a number pad.
+        edgeBoost = if (uniform) 0f else edgeBoostPercent / PERCENT,
+        splitGap = splitGapPx,
+        columns = uniform
     )
 }
