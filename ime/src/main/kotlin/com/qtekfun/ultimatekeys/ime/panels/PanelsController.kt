@@ -15,11 +15,14 @@ import com.qtekfun.ultimatekeys.emoji.EmojiRecents
 import com.qtekfun.ultimatekeys.emoji.SkinTone
 import com.qtekfun.ultimatekeys.layouts.CharKey
 import com.qtekfun.ultimatekeys.layouts.KeyboardLayout
+import com.qtekfun.ultimatekeys.privacy.PrivacyDecision
+import com.qtekfun.ultimatekeys.privacy.PrivacyReason
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -38,7 +41,7 @@ class PanelsController(
     private val currentSettings: () -> KeyboardSettings,
     private val history: ClipboardHistory,
     private val loadEmoji: suspend () -> EmojiData,
-    private val isPrivate: () -> Boolean,
+    private val privacy: StateFlow<PrivacyDecision>,
     private val insert: (String) -> Unit
 ) {
     private val mutableKind = MutableStateFlow(PanelKind.NONE)
@@ -62,8 +65,11 @@ class PanelsController(
     private val mutableResults = MutableStateFlow<List<EmojiHit>>(emptyList())
     val results: StateFlow<List<EmojiHit>> = mutableResults.asStateFlow()
 
+    /** What was copied; nothing while the phone is locked, when anybody may be holding it. */
     val clips: StateFlow<List<ClipItem>> =
-        history.items.stateIn(scope, SharingStarted.Lazily, emptyList())
+        combine(history.items, privacy) { items, decision ->
+            if (decision.reason == PrivacyReason.LOCKED) emptyList() else items
+        }.stateIn(scope, SharingStarted.Lazily, emptyList())
 
     private var loading = false
 
@@ -114,7 +120,7 @@ class PanelsController(
     /** Inserts an already chosen emoji (from the recents or from a search hit). */
     fun pickText(emoji: String) {
         insert(emoji)
-        if (!isPrivate()) {
+        if (!privacy.value.isPrivate) {
             scope.launch {
                 settings.update { it.copy(emojiRecents = EmojiRecents.add(it.emojiRecents, emoji)) }
             }

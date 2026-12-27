@@ -17,14 +17,16 @@ class PrivacyState(manualDuration: ManualDuration = ManualDuration.UNTIL_KEYBOAR
 
     private var inputType = 0
     private var imeOptions = 0
+    private var locked = false
     private var manual = false
 
     var manualDuration: ManualDuration = manualDuration
 
     val isPrivate: Boolean get() = mutable.value.isPrivate
 
-    /** A field got the keyboard (also when the same field restarts). */
-    fun onStartInput(inputType: Int, imeOptions: Int) {
+    /** A field got the keyboard (also when the same field restarts), maybe over the lock screen. */
+    fun onStartInput(inputType: Int, imeOptions: Int, locked: Boolean = false) {
+        this.locked = locked
         this.inputType = inputType
         this.imeOptions = imeOptions
         update()
@@ -35,20 +37,26 @@ class PrivacyState(manualDuration: ManualDuration = ManualDuration.UNTIL_KEYBOAR
         if (manualDuration == ManualDuration.UNTIL_KEYBOARD_CLOSES) manual = false
         inputType = 0
         imeOptions = 0
+        locked = false
         update()
     }
 
     /** Flips the manual switch. Does nothing when the field forces private mode. */
     fun toggleManual() {
-        if (PrivacyRules.automaticReason(inputType, imeOptions) != null) return
+        if (!canToggle) return
         manual = !manual
         update()
     }
 
-    /** True when the person can turn private mode off (it is not forced by the field). */
-    val canToggle: Boolean get() = PrivacyRules.automaticReason(inputType, imeOptions) == null
+    /** True when the person can turn private mode off (it is not forced by the field or the lock). */
+    val canToggle: Boolean get() = !locked &&
+        PrivacyRules.automaticReason(inputType, imeOptions) == null
 
     private fun update() {
-        mutable.value = PrivacyRules.shouldBePrivate(inputType, imeOptions, manual)
+        mutable.value = if (locked) {
+            PrivacyDecision(true, PrivacyReason.LOCKED)
+        } else {
+            PrivacyRules.shouldBePrivate(inputType, imeOptions, manual)
+        }
     }
 }

@@ -1,0 +1,3 @@
+- El icono de incógnito ya solo sale con el modo privado activado; antes estaba en todas las apps.
+- Para activarlo, mantén pulsada la tecla de emoji o la de idioma y elige Modo privado.
+- Con el móvil bloqueado, el teclado no muestra lo que has copiado y no aprende.

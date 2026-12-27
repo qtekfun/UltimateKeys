@@ -160,11 +160,11 @@ Requirements:
 When active:
 1. **No learning**: nothing added to user dictionary, history or prediction data (typing and dictation).
 2. **No clipboard history**: copied content is not stored.
-3. **Visible indicator**: icon in the suggestion bar and a subtle tint defined by the active style.
+3. **Visible indicator**: icon in the suggestion bar, only while the mode is on (tapping it turns a manual switch-on off), and a subtle tint defined by the active style.
 
 Activation:
 - **Automatic** on `IME_FLAG_NO_PERSONALIZED_LEARNING` (incognito tabs, private apps) and on password / sensitive input types.
-- **Manual** toggle; lasts until turned off or until the keyboard closes (configurable).
+- **Manual** toggle, in the long-press menu of the emoji and language keys; lasts until turned off or until the keyboard closes (configurable).
 
 Always (not only in private mode):
 - No analytics, crash reporting SDKs, ads or telemetry.

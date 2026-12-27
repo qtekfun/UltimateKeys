@@ -55,9 +55,10 @@ import kotlinx.coroutines.withContext
 const val GLOBE_MENU_SETTINGS = 0
 const val GLOBE_MENU_KEYBOARDS = 1
 const val GLOBE_MENU_LANGUAGES = 2
+const val GLOBE_MENU_PRIVATE = 3
 
 /** Only in the emoji key's menu: the language key itself switches with a tap. */
-const val GLOBE_MENU_NEXT_LANGUAGE = 3
+const val GLOBE_MENU_NEXT_LANGUAGE = 4
 
 /** Connects the surface, the typing logic, the settings and the feedback. Main thread only. */
 class KeyboardController(
@@ -120,7 +121,7 @@ class KeyboardController(
         currentSettings = { settings.value },
         history = clipboard,
         loadEmoji = emojiLoader,
-        isPrivate = { privacy.isPrivate },
+        privacy = privacy.state,
         insert = { logic.insertVerbatim(it) }
     )
     val latency = LatencyTracker()
@@ -289,7 +290,7 @@ class KeyboardController(
         panels.open(kind)
     }
 
-    /** The private-mode button in the suggestion bar. */
+    /** The private-mode entry of the long-press menu, and the button that shows while it is on. */
     fun togglePrivate() = privacy.toggleManual()
 
     /** The entries of the menu that opens on a long press of the language key, in order. */
@@ -298,6 +299,7 @@ class KeyboardController(
             GLOBE_MENU_SETTINGS -> openSettings()
             GLOBE_MENU_KEYBOARDS -> showImePicker()
             GLOBE_MENU_LANGUAGES -> openLanguages()
+            GLOBE_MENU_PRIVATE -> togglePrivate()
             GLOBE_MENU_NEXT_LANGUAGE -> cycleLayout()
         }
     }

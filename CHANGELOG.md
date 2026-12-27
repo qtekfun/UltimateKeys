@@ -9,6 +9,17 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-27
+
+### Security
+- With the phone locked, the keyboard is private: it does not show what you copied and does not learn.
+
+### Fixed
+- The incognito icon was always on the suggestion bar, so every app looked private. Now it shows only while private mode is on.
+
+### Changed
+- To turn private mode on by hand, hold the emoji or the language key and choose Private mode. Tap the icon to turn it off.
+
 ## [1.7.4] - 2026-12-26
 
 ### Changed
@@ -309,7 +320,8 @@ First build of the project: an empty keyboard app with the full build, test and 
 
 - Two builds: `full` (no network permission) and `lite`.
 
-[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.4...HEAD
+[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.5...HEAD
+[1.7.5]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.4...v1.7.5
 [1.7.4]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.3...v1.7.4
 [1.7.3]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.1...v1.7.2

@@ -37,7 +37,9 @@ internal data class ClipboardUi(
     /** Private mode is on: new copies are not saved. */
     val isPrivate: Boolean,
     /** The history is switched off in the settings. */
-    val historyOff: Boolean
+    val historyOff: Boolean,
+    /** The phone is locked: [items] is empty, and the panel says why. */
+    val isLocked: Boolean = false
 )
 
 internal class ClipboardActions(
@@ -86,7 +88,9 @@ internal fun ClipboardPanel(
                 }
             }
         }
-        if (ui.isPrivate) {
+        if (ui.isLocked) {
+            Notice(theme, stringResource(R.string.panel_clipboard_locked), tinted = true)
+        } else if (ui.isPrivate) {
             Notice(theme, stringResource(R.string.panel_clipboard_private), tinted = true)
         } else if (ui.historyOff) {
             Notice(theme, stringResource(R.string.panel_clipboard_off), tinted = false)

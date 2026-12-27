@@ -67,6 +67,7 @@
     <string name="panel_clear_all">Borrar todo</string>
     <string name="panel_clipboard_empty">Aún no hay nada copiado</string>
     <string name="panel_clipboard_off">El historial del portapapeles está desactivado. Actívalo en los ajustes.</string>
+    <string name="panel_clipboard_locked">Desbloquea el móvil para ver lo que has copiado</string>
     <string name="panel_clipboard_private">El modo privado está activado: las copias nuevas no se guardan</string>
     <string name="panel_pin">Fijar</string>
     <string name="panel_unpin">Desfijar</string>

@@ -16,8 +16,12 @@ import com.qtekfun.ultimatekeys.emoji.EmojiSearch
 import com.qtekfun.ultimatekeys.emoji.EmojiSearchIndex
 import com.qtekfun.ultimatekeys.emoji.SkinTone
 import com.qtekfun.ultimatekeys.layouts.LayoutRepository
+import com.qtekfun.ultimatekeys.privacy.PrivacyDecision
+import com.qtekfun.ultimatekeys.privacy.PrivacyReason
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -37,14 +41,14 @@ class PanelsControllerTest {
     private class Rig(scope: TestScope) {
         val settings = FakeSettingsRepository()
         val inserted = mutableListOf<String>()
-        var private = false
+        val privacy = MutableStateFlow(PrivacyDecision.Off)
         var loads = 0
         var now = 1_000L
         val store = MemoryClipStore()
         val history = ClipboardHistory(
             store,
             { ClipboardPolicy(retention = Retention.FOREVER) },
-            { private },
+            { privacy.value.isPrivate },
             { now }
         )
         private val data = EmojiData(
@@ -69,7 +73,7 @@ class PanelsControllerTest {
                 loads++
                 data
             },
-            isPrivate = { private },
+            privacy = privacy,
             insert = { inserted.add(it) }
         )
     }
@@ -121,9 +125,27 @@ class PanelsControllerTest {
     }
 
     @Test
+    fun `a locked phone shows nothing of what was copied`() = runTest {
+        val rig = Rig(this)
+        rig.history.onClip("my address", sensitive = false)
+        val shown = mutableListOf<List<String>>()
+        backgroundScope.launch {
+            rig.controller.clips.collect { list -> shown.add(list.map { it.text }) }
+        }
+        runCurrent()
+        assertEquals(listOf("my address"), shown.last())
+        rig.privacy.value = PrivacyDecision(true, PrivacyReason.LOCKED)
+        runCurrent()
+        assertEquals(emptyList<String>(), shown.last())
+        rig.privacy.value = PrivacyDecision.Off
+        runCurrent()
+        assertEquals(listOf("my address"), shown.last())
+    }
+
+    @Test
     fun `private mode inserts but never records recents`() = runTest {
         val rig = Rig(this)
-        rig.private = true
+        rig.privacy.value = PrivacyDecision(true, PrivacyReason.MANUAL)
         rig.controller.pickText(grin)
         runCurrent()
         assertEquals(listOf(grin), rig.inserted)

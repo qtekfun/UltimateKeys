@@ -28,6 +28,7 @@ import com.qtekfun.ultimatekeys.ime.KeyboardController
 import com.qtekfun.ultimatekeys.ime.logic.Page
 import com.qtekfun.ultimatekeys.languages.Script
 import com.qtekfun.ultimatekeys.layouts.KeyAction
+import com.qtekfun.ultimatekeys.privacy.PrivacyReason
 import com.qtekfun.ultimatekeys.style.MotionStyle
 import com.qtekfun.ultimatekeys.style.PanelTransition
 
@@ -82,7 +83,12 @@ private fun ClipboardHost(controller: KeyboardController, theme: PanelTheme) {
     }
     ClipboardPanel(
         theme,
-        ClipboardUi(items, privacy.isPrivate, !settings.clipboardEnabled),
+        ClipboardUi(
+            items,
+            privacy.isPrivate,
+            !settings.clipboardEnabled,
+            isLocked = privacy.reason == PrivacyReason.LOCKED
+        ),
         actions
     )
 }

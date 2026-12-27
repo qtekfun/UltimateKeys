@@ -138,7 +138,6 @@
     <string name="opt_bar_three">Three with dividers</string>
     <string name="opt_bar_list">Scrolling list</string>
     <string name="opt_tools_shown">Shown</string>
-    <string name="opt_tools_collapsed">Behind a button</string>
     <string name="opt_tools_hidden">Hidden</string>
     <string name="opt_row_compact">[123] [,] [emoji] [space] [.] [enter]</string>
     <string name="opt_row_balanced">[123] [globe] [,] [space] [.] [emoji] [enter]</string>
