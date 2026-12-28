@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.emoji"
+    namespace = "com.alforjadigital.ultimatekeys.emoji"
 }
 
 dependencies {

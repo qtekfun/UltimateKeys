@@ -162,9 +162,9 @@ jobs:
             adb push $HOME/whisper-test/model.bin /data/local/tmp/ukwhisper/model.bin
             adb push third_party/whisper.cpp/samples/jfk.wav /data/local/tmp/ukwhisper/sample.wav
             adb shell chmod -R a+rX /data/local/tmp/ukwhisper
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'mkdir -p files/whisper-test'"
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'cat > files/whisper-test/model.bin' < /data/local/tmp/ukwhisper/model.bin"
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'cat > files/whisper-test/sample.wav' < /data/local/tmp/ukwhisper/sample.wav"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'mkdir -p files/whisper-test'"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'cat > files/whisper-test/model.bin' < /data/local/tmp/ukwhisper/model.bin"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'cat > files/whisper-test/sample.wav' < /data/local/tmp/ukwhisper/sample.wav"
             ./gradlew connectedFullDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.requireWhisper=true
 
       - name: Upload reports

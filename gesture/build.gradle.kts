@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.gesture"
+    namespace = "com.alforjadigital.ultimatekeys.gesture"
 }
 
 // Pure Kotlin on purpose: no Android, no other module. The keyboard surface feeds it key rectangles and

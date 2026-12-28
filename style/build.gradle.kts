@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.style"
+    namespace = "com.alforjadigital.ultimatekeys.style"
 }
 
 dependencies {

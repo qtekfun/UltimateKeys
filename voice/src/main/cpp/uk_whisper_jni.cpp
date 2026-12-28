@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 UltimateKeys contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// JNI glue between com.qtekfun.ultimatekeys.voice.NativeWhisper and whisper.cpp. No logic lives here
+// JNI glue between com.alforjadigital.ultimatekeys.voice.NativeWhisper and whisper.cpp. No logic lives here
 // beyond what must be native: model handles, restricted language detection and the inference call.
 // Audio and text are never written to disk or to the log.
 
@@ -16,7 +16,7 @@
 #include "whisper.h"
 
 #define UK_TAG "UKWhisper"
-#define JNI_FN(name) JNICALL Java_com_qtekfun_ultimatekeys_voice_NativeWhisper_##name
+#define JNI_FN(name) JNICALL Java_com_alforjadigital_ultimatekeys_voice_NativeWhisper_##name
 
 namespace {
 

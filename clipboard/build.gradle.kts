@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.clipboard"
+    namespace = "com.alforjadigital.ultimatekeys.clipboard"
     // The Room store is tested against a real SQLite database through Robolectric.
     testOptions.unitTests.isIncludeAndroidResources = true
 }

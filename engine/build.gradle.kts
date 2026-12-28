@@ -7,5 +7,5 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.engine"
+    namespace = "com.alforjadigital.ultimatekeys.engine"
 }

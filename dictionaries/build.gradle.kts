@@ -14,7 +14,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.dictionaries"
+    namespace = "com.alforjadigital.ultimatekeys.dictionaries"
 }
 
 dependencies {

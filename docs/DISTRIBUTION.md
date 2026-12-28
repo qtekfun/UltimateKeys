@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## Channels
 
 - **GitHub Releases**: signed `full` and `lite` APKs plus `SHA256SUMS.txt` for each tag. Same package id and signing key, so users can update across channels.
-- **F-Droid** (planned): the `lite` flavor only. Metadata draft in `fdroid/com.qtekfun.ultimatekeys.yml`.
+- **F-Droid** (planned): the `lite` flavor only. Metadata draft in `fdroid/com.alforjadigital.ultimatekeys.yml`.
 
 ## Decision: the `full` flavor and F-Droid
 
@@ -33,7 +33,7 @@ Assessment for F-Droid, honestly:
 
 Decision:
 
-- F-Droid receives `lite` only. The metadata draft in `fdroid/com.qtekfun.ultimatekeys.yml` already builds the `lite` flavor.
+- F-Droid receives `lite` only. The metadata draft in `fdroid/com.alforjadigital.ultimatekeys.yml` already builds the `lite` flavor.
 - `full` is published on GitHub Releases only, as the fully air-gapped option (no INTERNET permission, dictation works at
   first start). Both flavors share the application id and the signing key, so a user can move from one to the other as an
   update.
@@ -59,7 +59,7 @@ What the CI job does not prove, and what to check before the first F-Droid submi
 
 Fallback if the build cannot be made reproducible: drop `Binaries` and `AllowedAPKSigningKeys` from the metadata, so F-Droid signs with its own key. Users would then not be able to switch between GitHub and F-Droid builds without uninstalling.
 
-## F-Droid recipe (`fdroid/com.qtekfun.ultimatekeys.yml`)
+## F-Droid recipe (`fdroid/com.alforjadigital.ultimatekeys.yml`)
 
 The file has no comments because fdroiddata's tools remove them, so the choices are listed here.
 
@@ -75,7 +75,7 @@ The file has no comments because fdroiddata's tools remove them, so the choices 
 | `gradle: lite` | Only the `lite` flavor (see the decision above). |
 | `ndk: r28c` | `28.2.13676358`, the version pinned in `build-logic`. |
 
-The build entry names `1.0.0` because that is the first release meant for F-Droid; the tag `v1.0.0` does not exist until Phase 9 task 9.6. The owner opens the fdroiddata merge request after the tag exists (`docs/HUMAN_TASKS.md`) and runs `fdroid lint`, `fdroid rewritemeta` and `fdroid build -l com.qtekfun.ultimatekeys` first.
+The build entry names `1.0.0` because that is the first release meant for F-Droid; the tag `v1.0.0` does not exist until Phase 9 task 9.6. The owner opens the fdroiddata merge request after the tag exists (`docs/HUMAN_TASKS.md`) and runs `fdroid lint`, `fdroid rewritemeta` and `fdroid build -l com.alforjadigital.ultimatekeys` first.
 
 Open points for the owner or for Phase 7:
 
