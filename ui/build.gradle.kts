@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.ui"
+    namespace = "com.alforjadigital.ultimatekeys.ui"
 }
 
 // The design system of the app screens: stateless components that take plain values and lambdas, so

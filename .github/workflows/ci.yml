@@ -23,7 +23,7 @@ jobs:
     # Dependabot PRs are built by dependabot-verification.yml, which first
     # refreshes gradle/verification-metadata.xml.
     if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,8 +93,8 @@ jobs:
           retention-days: 3
 
   emulator-tests:
-    if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    if: ${{ vars.EMULATOR_TESTS == 'true' && (github.actor != 'dependabot[bot]') }}
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -162,9 +162,9 @@ jobs:
             adb push $HOME/whisper-test/model.bin /data/local/tmp/ukwhisper/model.bin
             adb push third_party/whisper.cpp/samples/jfk.wav /data/local/tmp/ukwhisper/sample.wav
             adb shell chmod -R a+rX /data/local/tmp/ukwhisper
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'mkdir -p files/whisper-test'"
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'cat > files/whisper-test/model.bin' < /data/local/tmp/ukwhisper/model.bin"
-            adb shell "run-as com.qtekfun.ultimatekeys sh -c 'cat > files/whisper-test/sample.wav' < /data/local/tmp/ukwhisper/sample.wav"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'mkdir -p files/whisper-test'"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'cat > files/whisper-test/model.bin' < /data/local/tmp/ukwhisper/model.bin"
+            adb shell "run-as com.alforjadigital.ultimatekeys sh -c 'cat > files/whisper-test/sample.wav' < /data/local/tmp/ukwhisper/sample.wav"
             ./gradlew connectedFullDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.requireWhisper=true
 
       - name: Upload reports
@@ -178,7 +178,7 @@ jobs:
 
   reproducible-build:
     if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 60
     steps:
       # Two clean checkouts in different directories: the unsigned release APKs must be identical.
@@ -242,7 +242,7 @@ jobs:
   apk-security:
     needs: check
     if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -272,7 +272,7 @@ jobs:
           retention-days: 7
 
   secrets:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

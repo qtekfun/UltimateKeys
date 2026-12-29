@@ -44,6 +44,6 @@ Without these variables, `./gradlew assembleRelease` builds an unsigned APK, whi
 
 ## F-Droid
 
-`fdroid/com.qtekfun.ultimatekeys.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.qtekfun.ultimatekeys.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21, like CI, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours.
+`fdroid/com.alforjadigital.ultimatekeys.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.alforjadigital.ultimatekeys.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21, like CI, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours.
 
 If the Release workflow fails with "Signing secrets missing", add the secrets (above) and re-run it with `gh run rerun <id>`.

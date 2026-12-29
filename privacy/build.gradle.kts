@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.privacy"
+    namespace = "com.alforjadigital.ultimatekeys.privacy"
 }
 
 dependencies {

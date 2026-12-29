@@ -22,7 +22,7 @@
 namespace latinime {
 // UltimateKeys: every native method is registered on a single Kotlin class.
 static const char *const kNativeEngineClassName =
-        "com/qtekfun/ultimatekeys/engine/NativeEngine";
+        "com/alforjadigital/ultimatekeys/engine/NativeEngine";
 
 int registerNativeMethods(JNIEnv *env, const char *const className, const JNINativeMethod *methods,
         const int numMethods);

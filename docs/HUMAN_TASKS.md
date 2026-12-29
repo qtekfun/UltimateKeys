@@ -35,4 +35,4 @@ No personal access token is needed: the release workflow uses the default `GITHU
 ## After the run
 
 - Go through `docs/HUMAN_VERIFICATION.md` (typing feel, autocorrect, dictation quality, gesture typing, benchmarks, battery, stability on the Find X8 Pro and a Pixel).
-- Submit to F-Droid: open the merge request in `fdroiddata` with `fdroid/com.qtekfun.ultimatekeys.yml` and the certificate fingerprint.
+- Submit to F-Droid: open the merge request in `fdroiddata` with `fdroid/com.alforjadigital.ultimatekeys.yml` and the certificate fingerprint.

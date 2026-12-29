@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.ime"
+    namespace = "com.alforjadigital.ultimatekeys.ime"
 }
 
 dependencies {
@@ -47,7 +47,7 @@ kover {
     reports {
         filters {
             includes {
-                classes("com.qtekfun.ultimatekeys.ime.suggest.PrivacyGuardedEngine*")
+                classes("com.alforjadigital.ultimatekeys.ime.suggest.PrivacyGuardedEngine*")
             }
         }
         verify {

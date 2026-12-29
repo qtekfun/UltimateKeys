@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.screenshots"
+    namespace = "com.alforjadigital.ultimatekeys.screenshots"
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

@@ -30,7 +30,7 @@ in `third_party/aosp-latinime/MODIFICATIONS.md`.
 
 **JNI registration.** Upstream registers natives on four Java classes. We changed the four
 class-name literals to one constant and declared all 30 remaining natives as `external fun` on the
-Kotlin object `com.qtekfun.ultimatekeys.engine.NativeEngine`. `RegisterNatives` requires every table
+Kotlin object `com.alforjadigital.ultimatekeys.engine.NativeEngine`. `RegisterNatives` requires every table
 entry to exist, hence the complete declaration list. Signatures were cross-checked mechanically
 against `javap` output. `consumer-rules.pro` keeps the class and its native methods under R8.
 

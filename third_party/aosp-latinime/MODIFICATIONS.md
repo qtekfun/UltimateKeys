@@ -28,7 +28,7 @@ All edits are marked with the text "UltimateKeys" or are the replacement of a cl
 
 | File | Change | Why |
 | --- | --- | --- |
-| `native/jni/jni_common.h` | Added `kNativeEngineClassName` (`com/qtekfun/ultimatekeys/engine/NativeEngine`). | Upstream registers natives on four different Java classes of the original keyboard. We register all of them on one Kotlin class. |
+| `native/jni/jni_common.h` | Added `kNativeEngineClassName` (`com/alforjadigital/ultimatekeys/engine/NativeEngine`). | Upstream registers natives on four different Java classes of the original keyboard. We register all of them on one Kotlin class. |
 | `native/jni/com_android_inputmethod_latin_BinaryDictionary.cpp` | Registration class path now `kNativeEngineClassName`. Removed `latinime_BinaryDictionary_updateEntriesForInputEvents` and its `updateEntriesForInputEventsNative` table entry. | Class adaptation (see above). The removed function reads fields of the Java class `WordInputEventForPersonalization` of the original app, which we do not have; it only serves a bulk personalization import that we do not use. Single-word learning (`updateEntriesForWordWithNgramContextNative`) is kept. |
 | `native/jni/com_android_inputmethod_keyboard_ProximityInfo.cpp` | Registration class path now `kNativeEngineClassName`. | Class adaptation. |
 | `native/jni/com_android_inputmethod_latin_DicTraverseSession.cpp` | Registration class path now `kNativeEngineClassName`. | Class adaptation. |

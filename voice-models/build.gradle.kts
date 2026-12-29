@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys.voicemodels"
+    namespace = "com.alforjadigital.ultimatekeys.voicemodels"
 }
 
 dependencies {

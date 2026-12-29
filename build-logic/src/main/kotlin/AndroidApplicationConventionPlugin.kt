@@ -19,7 +19,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         extensions.configure(ApplicationExtension::class.java) {
             configureAndroidCommon(this)
             defaultConfig {
-                applicationId = "com.qtekfun.ultimatekeys"
+                applicationId = "com.alforjadigital.ultimatekeys"
                 targetSdk = TARGET_SDK
                 versionCode = versionCodeOf(appVersion)
                 versionName = appVersion

@@ -3,7 +3,7 @@
 #
 # Builds the vendored AOSP LatinIME native engine (third_party/aosp-latinime, Apache-2.0)
 # into libukengine.so. The JNI entry points register against
-# com.qtekfun.ultimatekeys.engine.NativeEngine (see third_party/aosp-latinime/MODIFICATIONS.md).
+# com.alforjadigital.ultimatekeys.engine.NativeEngine (see third_party/aosp-latinime/MODIFICATIONS.md).
 
 cmake_minimum_required(VERSION 3.22.1)
 project(ukengine LANGUAGES CXX)

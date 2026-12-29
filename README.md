@@ -48,7 +48,7 @@ Every visual aspect of the keyboard is a parameter of a **style**: key corner ra
 | `full` | `base`, bundled in the APK, copied to app storage on first run | none: it is not even declared, and the build fails if it appears |
 | `lite` | downloaded from a pinned URL and verified by SHA-256, or imported from a file; a model manager lets you choose, delete and import | only for the model downloader |
 
-Both share the package id `com.qtekfun.ultimatekeys`, the version code and the signing key, so one can be replaced by the other.
+Both share the package id `com.alforjadigital.ultimatekeys`, the version code and the signing key, so one can be replaced by the other.
 
 ## Privacy
 
@@ -82,7 +82,7 @@ Add `https://github.com/qtekfun/UltimateKeys` as the source. Because every relea
 
 ### F-Droid
 
-Not available yet. The metadata is ready in [`fdroid/`](fdroid/com.qtekfun.ultimatekeys.yml) and the submission to F-Droid is pending. Only the `lite` flavor is planned for F-Droid; see [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md). Builds are meant to be reproducible, so the F-Droid and GitHub APKs are the same file and you can update from either.
+Not available yet. The metadata is ready in [`fdroid/`](fdroid/com.alforjadigital.ultimatekeys.yml) and the submission to F-Droid is pending. Only the `lite` flavor is planned for F-Droid; see [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md). Builds are meant to be reproducible, so the F-Droid and GitHub APKs are the same file and you can update from either.
 
 ## Build
 

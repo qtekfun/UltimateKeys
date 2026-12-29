@@ -4,7 +4,7 @@
   SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="com.qtekfun.ultimatekeys.MainActivity">
+    android:settingsActivity="com.alforjadigital.ultimatekeys.MainActivity">
     <subtype
         android:imeSubtypeLocale="es"
         android:imeSubtypeMode="keyboard"

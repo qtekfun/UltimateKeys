@@ -14,7 +14,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatekeys"
+    namespace = "com.alforjadigital.ultimatekeys"
     // The bundled model must stay a plain, uncompressed entry of the APK (no copy at install time,
     // and its bytes are exactly the ones whose SHA-256 is pinned).
     androidResources {
