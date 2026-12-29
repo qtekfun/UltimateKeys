@@ -38,7 +38,8 @@ class SplitAndLandscapeTest {
     fun `the space bar is cut in two so each thumb has one`() {
         val g = KeyGeometry(layout, width = 1000f, rowHeight = 50f, splitGap = 200f)
         val spaces = g.keys.filter {
-            it.top == 50f && (it.key as? com.alforjadigital.ultimatekeys.layouts.ActionKey)?.action ==
+            it.top == 50f &&
+                (it.key as? com.alforjadigital.ultimatekeys.layouts.ActionKey)?.action ==
                 KeyAction.SPACE
         }
         assertEquals(2, spaces.size)

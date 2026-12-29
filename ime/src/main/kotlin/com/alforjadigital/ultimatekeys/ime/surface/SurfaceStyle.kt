@@ -114,7 +114,8 @@ data class SurfaceStyle(
                 fontWeight = labels.weight,
                 labelSizePercent = labels.sizePercent,
                 alwaysUpper =
-                    labels.letterCase == com.alforjadigital.ultimatekeys.style.LetterCase.ALWAYS_UPPER,
+                    labels.letterCase ==
+                        com.alforjadigital.ultimatekeys.style.LetterCase.ALWAYS_UPPER,
                 showHints = labels.showHints,
                 popupKind = style.feedback.popup,
                 pressAnimation = style.feedback.pressAnimation,

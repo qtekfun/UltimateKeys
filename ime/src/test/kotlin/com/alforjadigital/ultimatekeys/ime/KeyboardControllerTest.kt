@@ -52,7 +52,9 @@ class SuggestionWiringTest {
     @Test
     fun `tapping a strip slot commits the suggestion and learning follows settings`() = runTest {
         val engine = com.alforjadigital.ultimatekeys.ime.suggest.FakeEngine(
-            suggestions = { _, _ -> listOf(com.alforjadigital.ultimatekeys.engine.Suggestion("hola", 9)) }
+            suggestions = { _, _ ->
+                listOf(com.alforjadigital.ultimatekeys.engine.Suggestion("hola", 9))
+            }
         )
         val logic = InputLogic()
         val editor = com.alforjadigital.ultimatekeys.ime.logic.FakeEditorConnection()
