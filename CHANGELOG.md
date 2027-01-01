@@ -9,6 +9,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.7.8] - 2027-01-01
+
+### Changed
+- Built, signed and published from the project's own server.
+- The licenses screen no longer links to the source code of the app.
+
 ## [1.7.7] - 2026-12-29
 
 ### Changed
@@ -332,42 +338,3 @@ First build of the project: an empty keyboard app with the full build, test and 
 ### Added
 
 - Two builds: `full` (no network permission) and `lite`.
-
-[Unreleased]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.5...HEAD
-[1.7.5]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.4...v1.7.5
-[1.7.4]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.3...v1.7.4
-[1.7.3]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.2...v1.7.3
-[1.7.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.1...v1.7.2
-[1.7.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.7.0...v1.7.1
-[1.7.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.4...v1.7.0
-[1.6.4]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.3...v1.6.4
-[1.6.3]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.2...v1.6.3
-[1.6.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.1...v1.6.2
-[1.6.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.6.0...v1.6.1
-[1.6.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.5.1...v1.6.0
-[1.5.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.5.0...v1.5.1
-[1.5.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.4.0...v1.5.0
-[1.4.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.3.1...v1.4.0
-[1.3.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.3.0...v1.3.1
-[1.3.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.2.1...v1.3.0
-[1.2.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.2.0...v1.2.1
-[1.2.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.1.2...v1.2.0
-[1.1.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.0.2...v1.1.0
-[1.0.2]: https://github.com/qtekfun/UltimateKeys/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/qtekfun/UltimateKeys/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/qtekfun/UltimateKeys/compare/v1.0.0-rc.1...v1.0.0
-[1.0.0-rc.1]: https://github.com/qtekfun/UltimateKeys/compare/v0.9.2...v1.0.0-rc.1
-[0.9.2]: https://github.com/qtekfun/UltimateKeys/compare/v0.9.1...v0.9.2
-[0.9.1]: https://github.com/qtekfun/UltimateKeys/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.8.1...v0.9.0
-[0.8.1]: https://github.com/qtekfun/UltimateKeys/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/qtekfun/UltimateKeys/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/qtekfun/UltimateKeys/releases/tag/v0.1.0

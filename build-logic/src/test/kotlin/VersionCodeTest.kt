@@ -7,17 +7,16 @@ import org.junit.jupiter.api.Test
 
 class VersionCodeTest {
     @Test
-    fun `final release uses N 99`() {
+    fun `the code comes from the version`() {
         assertEquals(1000099, versionCodeOf("1.0.0"))
         assertEquals(10099, versionCodeOf("0.1.0"))
         assertEquals(1010099, versionCodeOf("1.1.0"))
     }
 
     @Test
-    fun `release candidates sort before the final version`() {
-        assertEquals(1000001, versionCodeOf("1.0.0-rc.1"))
-        assertEquals(1000002, versionCodeOf("1.0.0-rc.2"))
-        assert(versionCodeOf("1.0.0-rc.2") < versionCodeOf("1.0.0"))
+    fun `later versions have a higher code`() {
+        assert(versionCodeOf("1.7.8") < versionCodeOf("1.7.9"))
+        assert(versionCodeOf("1.7.99") < versionCodeOf("1.8.0"))
     }
 
     @Test
@@ -25,6 +24,6 @@ class VersionCodeTest {
         assertThrows(IllegalStateException::class.java) { versionCodeOf("1.0") }
         assertThrows(IllegalStateException::class.java) { versionCodeOf("1.0.0-beta") }
         assertThrows(IllegalArgumentException::class.java) { versionCodeOf("1.100.0") }
-        assertThrows(IllegalArgumentException::class.java) { versionCodeOf("1.0.0-rc.99") }
+        assertThrows(IllegalStateException::class.java) { versionCodeOf("1.0.0-rc.1") }
     }
 }

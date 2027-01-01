@@ -1,6 +1,6 @@
 # PLAN.md — UltimateKeys implementation plan
 
-Execute phases in order. Each phase = one branch + one PR + one release (see `CLAUDE.md`).
+Execute phases in order. Each phase = one branch + one PR + one release.
 Tick tasks (`- [x]`) as you complete them. Tasks marked **[HUMAN]** are not done by you: add them to `docs/HUMAN_VERIFICATION.md` and continue.
 
 Versioning (see `docs/CI_CD.md`): each phase ends with a release made by pushing a tag. Phases 0–8 release `0.1.0` … `0.9.0`; Phase 9 releases `1.0.0-rc.1` (more `rc.N` if fixes are needed) and then `1.0.0`; Phase 10 releases `1.1.0`.
@@ -11,7 +11,7 @@ Versioning (see `docs/CI_CD.md`): each phase ends with a release made by pushing
 
 **Goal:** an empty but complete multi-module project with both flavors, full CI and automatic releases.
 
-- [x] 0.1 Initialize the repo `qtekfun/UltimateKeys`; move this spec package (`CLAUDE.md`, `SPEC.md`, `PLAN.md`, `KICKOFF.md`, `docs/*`) into the root; create `PROGRESS.md`.
+- [x] 0.1 Initialize the repo `qtekfun/UltimateKeys`; move this spec package (`SPEC.md`, `PLAN.md`, `docs/*`) into the root; create `PROGRESS.md`.
 - [x] 0.2 Gradle (Kotlin DSL) with version catalog, latest stable AGP/Kotlin/Compose BOM, JDK 21, `minSdk 31`, compile/target latest stable. Convention plugins in `build-logic/` for Android library, Compose, native and test setup.
 - [x] 0.3 Modules from `SPEC.md` §11 (except `:gesture`), each compiling with a placeholder.
 - [x] 0.4 Product flavors `full` and `lite` (dimension `distribution`), same `applicationId` `com.alforjadigital.ultimatekeys`.
@@ -75,7 +75,7 @@ Versioning (see `docs/CI_CD.md`): each phase ends with a release made by pushing
 - [x] 3.7 Import/export `.ukstyle` via SAF and share sheet; round-trip tests.
 - [x] 3.8 Bottom-row arrangement and suggestion-bar layout options wired into `:layouts` / `:ime`.
 - [x] 3.9 Screenshot tests for every preset in light and dark.
-- [x] 3.10 Originality check script in CI: fails if strings, preset names or identifiers contain other keyboard product names (list in the script). Scans module sources, resources, presets and `fastlane/`; excludes the spec documents (`SPEC.md`, `CLAUDE.md`, `PLAN.md`), which name those products only to forbid them.
+- [x] 3.10 Originality check script in CI: fails if strings, preset names or identifiers contain other keyboard product names (list in the script). Scans module sources, resources, presets and `fastlane/`; excludes the spec documents (`SPEC.md`, `PLAN.md`), which name those products only to forbid them.
 
 **DoD:** presets selectable and editable live; screenshot tests green; release `v0.4.0`.
 

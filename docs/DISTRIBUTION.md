@@ -7,7 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Channels
 
-- **GitHub Releases**: signed `full` and `lite` APKs plus `SHA256SUMS.txt` for each tag. Same package id and signing key, so users can update across channels.
+- **Releases of this repository**: signed `full` and `lite` APKs plus `SHA256SUMS.txt` for each tag. Same package id and signing key, so users can update across channels.
 - **F-Droid** (planned): the `lite` flavor only. Metadata draft in `fdroid/com.alforjadigital.ultimatekeys.yml`.
 
 ## Decision: the `full` flavor and F-Droid
@@ -34,7 +34,7 @@ Assessment for F-Droid, honestly:
 Decision:
 
 - F-Droid receives `lite` only. The metadata draft in `fdroid/com.alforjadigital.ultimatekeys.yml` already builds the `lite` flavor.
-- `full` is published on GitHub Releases only, as the fully air-gapped option (no INTERNET permission, dictation works at
+- `full` is published in our own releases and in Google Play, as the fully air-gapped option (no INTERNET permission, dictation works at
   first start). Both flavors share the application id and the signing key, so a user can move from one to the other as an
   update.
 - The owner can revisit this when submitting to fdroiddata: if the reviewers accept a pinned, checksummed model as a build
@@ -42,7 +42,7 @@ Decision:
 
 ## Reproducible builds
 
-Goal: F-Droid's build of a tag matches the APK published on GitHub (`Binaries`, `AllowedAPKSigningKeys`).
+Goal: F-Droid's build of a tag matches the APK published here (`Binaries`, `AllowedAPKSigningKeys`).
 
 Measures in place:
 
@@ -50,14 +50,14 @@ Measures in place:
 - `vcsInfo.include = false` and no dependency-info blob in the APK.
 - Native code: `-ffile-prefix-map` for the repository, the build directory and the NDK, `-Wl,--build-id=none`, no timestamps (`engine/src/main/cpp/CMakeLists.txt`, `voice/src/main/cpp/CMakeLists.txt`).
 - The version code is derived from `appVersion`, never from a date.
-- The `reproducible-build` job of `ci.yml` builds `assembleFullRelease assembleLiteRelease` in two clean checkouts in different directories and fails if the unsigned APKs differ (`cmp`). It runs on every PR.
+- The `reproducible.yml` workflow builds `assembleFullRelease assembleLiteRelease` in two clean checkouts in different directories and fails if the unsigned APKs differ (entry by entry). It runs every week and by hand.
 
 What the CI job does not prove, and what to check before the first F-Droid submission (human, once `1.0.0` is tagged):
 
 1. Build the tag on a machine that is not the CI runner (or in F-Droid's own build server image) and compare it with the published `lite` APK: `apksigcopier compare UltimateKeys-1.0.0-lite.apk --unsigned app-lite-release-unsigned.apk` (or `diffoscope`).
 2. If the native libraries differ only because of the toolchain image, document it here and keep the fallback below.
 
-Fallback if the build cannot be made reproducible: drop `Binaries` and `AllowedAPKSigningKeys` from the metadata, so F-Droid signs with its own key. Users would then not be able to switch between GitHub and F-Droid builds without uninstalling.
+Fallback if the build cannot be made reproducible: drop `Binaries` and `AllowedAPKSigningKeys` from the metadata, so F-Droid signs with its own key. Users would then not be able to switch between our builds and the ones of F-Droid without uninstalling.
 
 ## F-Droid recipe (`fdroid/com.alforjadigital.ultimatekeys.yml`)
 
@@ -67,7 +67,7 @@ The file has no comments because fdroiddata's tools remove them, so the choices 
 |---|---|
 | `Binaries` | Our signed `lite` APK of the same tag; F-Droid compares its build with it and ships ours. |
 | `AllowedAPKSigningKeys` | SHA-256 of the release certificate (64 hex digits, no colons). |
-| `UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$` | Only final tags: release candidates (`-rc.N`) are not offered to F-Droid users. |
+| `UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$` | Only final tags: the release candidates of old are not offered to F-Droid users. |
 | `AutoUpdateMode: Version` | A new final tag adds a build entry by itself; its `versionCode` is computed as in `Versions.kt`. |
 | `submodules: true` | `third_party/whisper.cpp` is a git submodule (pinned to a release tag). |
 | `sudo` | Installs JDK 21, which the build needs. |

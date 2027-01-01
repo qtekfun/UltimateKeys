@@ -60,9 +60,9 @@ Both share the package id `com.alforjadigital.ultimatekeys`, the version code an
 
 ## Install
 
-### GitHub releases
+### Signed APK
 
-Download `UltimateKeys-<version>-full.apk` or `-lite.apk` and `SHA256SUMS.txt` from the [releases page](https://github.com/qtekfun/UltimateKeys/releases) and check the file before installing:
+Download `UltimateKeys-<version>-full.apk` or `-lite.apk` and `SHA256SUMS.txt` from [alforjadigital.com](https://alforjadigital.com) and check the file before installing:
 
 ```sh
 sha256sum --ignore-missing -c SHA256SUMS.txt
@@ -76,25 +76,21 @@ You can also check the signing certificate with `apksigner verify --print-certs 
 
 Then enable UltimateKeys in the system keyboard settings and select it; the app has a setup screen that guides you.
 
-### Obtainium
-
-Add `https://github.com/qtekfun/UltimateKeys` as the source. Because every release has two APKs, set the APK filter to `lite` or `full` (a regular expression such as `-lite\.apk$`) so updates keep following the same flavor. Release candidates are marked as pre-releases and are skipped unless you opt in.
-
 ### F-Droid
 
-Not available yet. The metadata is ready in [`fdroid/`](fdroid/com.alforjadigital.ultimatekeys.yml) and the submission to F-Droid is pending. Only the `lite` flavor is planned for F-Droid; see [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md). Builds are meant to be reproducible, so the F-Droid and GitHub APKs are the same file and you can update from either.
+Not available yet. The metadata is ready in [`fdroid/`](fdroid/com.alforjadigital.ultimatekeys.yml) and the submission to F-Droid is pending. Only the `lite` flavor is planned for F-Droid; see [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md). Builds are meant to be reproducible, so the F-Droid APK and this one are the same file and you can update from either.
 
 ## Build
 
 JDK 21 and the Android SDK (with the NDK and CMake pinned in `build-logic`) are required. The first build downloads the word lists and emoji data from pinned sources and verifies their SHA-256; after that they are cached and nothing is downloaded.
 
 ```sh
-git clone --recurse-submodules https://github.com/qtekfun/UltimateKeys
+git clone --recurse-submodules <address of this repository>
 cd UltimateKeys
 ./gradlew spotlessApply check assembleFullDebug assembleLiteDebug
 ```
 
-`check` runs unit tests, lint, detekt, coverage verification, the screenshot tests, `verifyFullHasNoInternet` and `originalityCheck`. Release builds are unsigned unless the `UK_*` signing variables are set. Releases are made by pushing a version tag; see [RELEASING.md](RELEASING.md).
+`check` runs unit tests, lint, detekt, coverage verification, the screenshot tests, `verifyFullHasNoInternet` and `originalityCheck`. Gradle never signs: the release workflow does, in a job of its own. Releases are made by pushing a version tag; see [RELEASING.md](RELEASING.md).
 
 Store screenshots are rendered by the screenshot tests: `./gradlew :screenshots:updateStoreScreenshots` rewrites the images in `fastlane/metadata/android/*/images/phoneScreenshots/`.
 
@@ -112,7 +108,7 @@ UltimateKeys is original Kotlin code that builds on these projects, each under i
 - Open fonts (Inter, Roboto Flex, Atkinson Hyperlegible, Nunito; SIL OFL 1.1) and Material Symbols (Apache-2.0).
 - The papers behind gesture typing (SHARK2 and related work) are cited in `docs/THIRD_PARTY.md`.
 
-Full details, pinned versions and checksums are in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). UltimateKeys is part of the Ultimate family with [UltimateDeck](https://github.com/qtekfun/UltimateDeck).
+Full details, pinned versions and checksums are in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). UltimateKeys is part of the Ultimate family with [UltimateDeck](https://alforjadigital.com).
 
 ## License
 

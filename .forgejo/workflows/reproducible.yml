@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 UltimateKeys contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Reproducible build
+
+# F-Droid can publish the APK signed with the project's own key only if building the same source gives the same
+# bytes (signature aside). This builds both release APKs twice, from two different directories and with nothing
+# cached, and compares everything but META-INF. That signing adds nothing else is checked in every release.
+# Not on pull requests: next to the CI, two builds do not fit in the memory of the machine. Run it by hand on
+# the branch when the build changes.
+on:
+  schedule:
+    - cron: "41 4 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: reproducible-${{ github.ref }}
+  cancel-in-progress: true
+
+# The machine of the runners is small and shared: this wins over gradle.properties.
+env:
+  GRADLE_OPTS: >-
+    -Dorg.gradle.jvmargs=-Xmx1792m -Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false
+    -Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+
+      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK
+        run: tools/ci/install-android-sdk.sh
+
+      - name: Build A
+        run: |
+          ./gradlew --no-build-cache assembleFullRelease assembleLiteRelease
+          for f in full lite; do cp "app/build/outputs/apk/$f/release/app-$f-release-unsigned.apk" "$RUNNER_TEMP/a-$f.apk"; done
+
+      - name: Build B from a clean clone elsewhere
+        run: |
+          git clone --quiet . "$RUNNER_TEMP/elsewhere/UltimateKeys"
+          cp -r third_party/whisper.cpp/. "$RUNNER_TEMP/elsewhere/UltimateKeys/third_party/whisper.cpp/"
+          rm -rf "$RUNNER_TEMP/elsewhere/UltimateKeys/third_party/whisper.cpp/.git"
+          cd "$RUNNER_TEMP/elsewhere/UltimateKeys"
+          GRADLE_USER_HOME="$RUNNER_TEMP/gradle-b" ./gradlew --no-build-cache assembleFullRelease assembleLiteRelease
+          for f in full lite; do cp "app/build/outputs/apk/$f/release/app-$f-release-unsigned.apk" "$RUNNER_TEMP/b-$f.apk"; done
+
+      - name: Compare entry by entry
+        run: |
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import sys, zipfile
+          def entries(path):
+              with zipfile.ZipFile(path) as z:
+                  return {i.filename: i.CRC for i in z.infolist() if not i.filename.startswith("META-INF/")}
+          a, b = entries(sys.argv[1]), entries(sys.argv[2])
+          print(f"{len(a)} entries in A, {len(b)} in B")
+          bad = sorted(n for n in a.keys() | b.keys() if a.get(n) != b.get(n))
+          for n in bad:
+              print("only in A" if n not in b else "only in B" if n not in a else "different", n)
+          sys.exit(1 if bad else 0)
+          PY
+          for f in full lite; do
+            echo "$f"; python3 "$RUNNER_TEMP/compare.py" "$RUNNER_TEMP/a-$f.apk" "$RUNNER_TEMP/b-$f.apk"
+          done

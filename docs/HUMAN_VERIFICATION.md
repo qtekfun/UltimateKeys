@@ -9,7 +9,7 @@ Things that need a physical device or human judgment. Tick when done.
 
 ## Repository
 
-- [ ] Add the release signing secrets (`docs/HUMAN_TASKS.md`); then re-run any failed Release workflow.
+- [ ] Add the release signing secrets (`RELEASING.md`); then re-run any failed Release workflow.
 
 ## Phase 1 — IME core
 

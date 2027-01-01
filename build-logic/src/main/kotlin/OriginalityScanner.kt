@@ -7,7 +7,7 @@ import java.io.File
 data class OriginalityHit(val path: String, val line: Int, val term: String)
 
 /**
- * Finds names of other keyboard products in our own files (CLAUDE.md, "Originality"). Presets,
+ * Finds names of other keyboard products in our own files. Presets,
  * strings, identifiers, docs and store texts must not refer to them.
  */
 object OriginalityScanner {
@@ -27,10 +27,10 @@ object OriginalityScanner {
 
     /** Files at any depth with these names are not scanned (they name the products to forbid them). */
     val excludedNames = setOf(
-        "SPEC.md", "CLAUDE.md", "PLAN.md", "OriginalityScanner.kt", "OriginalityScannerTest.kt"
+        "SPEC.md", "PLAN.md", "OriginalityScanner.kt", "OriginalityScannerTest.kt"
     )
 
-    private val excludedDirs = setOf("build", ".git", ".gradle", ".claude", ".cxx", "third_party", "node_modules")
+    private val excludedDirs = setOf("build", ".git", ".gradle", ".cxx", "third_party", "node_modules")
 
     fun scan(root: File): List<OriginalityHit> = root.walkTopDown()
         .onEnter { it.name !in excludedDirs }
