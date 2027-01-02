@@ -182,11 +182,14 @@ private fun SettingsHost(repository: SettingsRepository, start: List<SettingsRou
             AboutScreen(
                 version,
                 onOpenLicenses = { context.open(LicensesActivity::class.java) },
+                onOpenSource = { openLink(context, SOURCE_URL) },
                 onBack = back
             )
         }
     }
 }
+
+private const val SOURCE_URL = "https://github.com/alforjadigital/UltimateKeys"
 
 private fun Context.open(activity: Class<*>) = startActivity(Intent(this, activity))
 

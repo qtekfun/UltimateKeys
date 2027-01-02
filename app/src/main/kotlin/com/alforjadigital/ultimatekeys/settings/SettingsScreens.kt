@@ -416,6 +416,7 @@ internal fun PrivacyScreen(
 internal fun AboutScreen(
     version: AppVersion,
     onOpenLicenses: () -> Unit,
+    onOpenSource: () -> Unit,
     onBack: () -> Unit,
     insets: ScreenInsets = ScreenInsets.current()
 ) {
@@ -428,6 +429,7 @@ internal fun AboutScreen(
                 )
             }
             row { UkNavRow(stringResource(R.string.licenses_open), onClick = onOpenLicenses) }
+            row { UkNavRow(stringResource(R.string.source_code), onClick = onOpenSource) }
         }
     }
 }
