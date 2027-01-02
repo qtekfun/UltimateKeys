@@ -9,6 +9,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- A link to the source code, in Settings. The code is public again.
+
 ## [1.7.8] - 2027-01-01
 
 ### Changed
