@@ -1,6 +1,6 @@
 # CI/CD
 
-Everything runs in Forgejo Actions, on the project's own server (`.forgejo/workflows/`).
+Everything runs in GitHub Actions (`.github/workflows/`).
 
 | Workflow | When | What it does |
 |---|---|---|

@@ -7,6 +7,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 A modern Android keyboard that is private, fully offline and looks the way you want. Written from scratch in Kotlin, with offline voice dictation.
 
+[![CI](https://github.com/alforjadigital/UltimateKeys/actions/workflows/ci.yml/badge.svg)](https://github.com/alforjadigital/UltimateKeys/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/alforjadigital/UltimateKeys?sort=semver)](https://github.com/alforjadigital/UltimateKeys/releases/latest)
+
+<p align="center">
+  <a href="https://github.com/alforjadigital/UltimateKeys/releases/latest"><img src="https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/alforjadigital/UltimateKeys"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
+</p>
+
 > Status: pre-1.0 (0.x). The keyboard, styles, private mode, clipboard, emoji, gesture typing and dictation core work today. Screen reader support, the complete Spanish translation and the open-source licenses screen are in. See [CHANGELOG.md](CHANGELOG.md) for what each version has.
 
 <p align="center">
@@ -62,7 +70,7 @@ Both share the package id `com.alforjadigital.ultimatekeys`, the version code an
 
 ### Signed APK
 
-Download `UltimateKeys-<version>-full.apk` or `-lite.apk` and `SHA256SUMS.txt` from [alforjadigital.com](https://alforjadigital.com) and check the file before installing:
+Download `UltimateKeys-<version>-full.apk` or `-lite.apk` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/alforjadigital/UltimateKeys/releases/latest) and check the file before installing:
 
 ```sh
 sha256sum --ignore-missing -c SHA256SUMS.txt
@@ -108,7 +116,7 @@ UltimateKeys is original Kotlin code that builds on these projects, each under i
 - Open fonts (Inter, Roboto Flex, Atkinson Hyperlegible, Nunito; SIL OFL 1.1) and Material Symbols (Apache-2.0).
 - The papers behind gesture typing (SHARK2 and related work) are cited in `docs/THIRD_PARTY.md`.
 
-Full details, pinned versions and checksums are in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). UltimateKeys is part of the Ultimate family with [UltimateDeck](https://alforjadigital.com).
+Full details, pinned versions and checksums are in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). UltimateKeys is part of the Ultimate family with [UltimateDeck](https://github.com/alforjadigital/UltimateDeck).
 
 ## License
 

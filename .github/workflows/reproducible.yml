@@ -17,25 +17,22 @@ concurrency:
   group: reproducible-${{ github.ref }}
   cancel-in-progress: true
 
-# The machine of the runners is small and shared: this wins over gradle.properties.
-env:
-  GRADLE_OPTS: >-
-    -Dorg.gradle.jvmargs=-Xmx1792m -Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false
-    -Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process
+permissions:
+  contents: read
 
 jobs:
   compare:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           submodules: true
 
-      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
