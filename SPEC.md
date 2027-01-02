@@ -231,7 +231,7 @@ Guidelines:
 
 ## 13. Delivery plan
 
-Overview only; the authoritative task list is `PLAN.md`. Each phase ends with a merged PR and an automatic release, and work continues without stopping (see `CLAUDE.md`).
+Overview only; the authoritative task list is `PLAN.md`. Each phase ends with a merged PR and an automatic release, and work continues without stopping.
 
 0. Bootstrap · 1. IME core · 2. Suggestion engine · 3. Style engine · 4. Private mode · 5. Clipboard & emoji · 6. Voice core · 7. Models & flavors · 8. Polish · 9. Release 1.0 · 10. Gesture typing (1.1).
 

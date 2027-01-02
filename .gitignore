@@ -25,7 +25,6 @@ captures/
 /models/
 **/src/*/assets/models/
 /.dict-cache/
-.claude/
 
 # Python
 __pycache__/
