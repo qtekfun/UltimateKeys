@@ -33,7 +33,7 @@ top-level functions (`createProvisioner`, `installBundledModels`) behind the `Mo
   dependency is `liteImplementation`, so it is not in the `full` APK at all.
 
 Alternatives rejected: a Gradle flavor on `:voice-models` (more variant plumbing for no gain, since `:app` already owns the
-flavors); a network library (CLAUDE.md forbids it; `HttpURLConnection` is enough for one ranged GET); gating the downloader at
+flavors); a network library (not allowed in this project; `HttpURLConnection` is enough for one ranged GET); gating the downloader at
 runtime in one code base (a permission and code that `full` should not contain).
 
 **Download.** One unique WorkManager job per model; constraints `UNMETERED` (Wi-Fi only, default on) or `CONNECTED`, plus

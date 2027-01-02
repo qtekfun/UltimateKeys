@@ -20,7 +20,7 @@ abstract class OriginalityCheckTask : DefaultTask() {
     fun check() {
         val hits = OriginalityScanner.scan(projectRoot.get().asFile)
         check(hits.isEmpty()) {
-            "Other keyboard products must not be named (CLAUDE.md, Originality):\n" +
+            "Other keyboard products must not be named:\n" +
                 hits.joinToString("\n") { "${it.path}:${it.line}: ${it.term}" }
         }
     }

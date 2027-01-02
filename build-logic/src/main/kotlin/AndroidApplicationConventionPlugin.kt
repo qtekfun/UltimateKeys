@@ -13,8 +13,6 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("uk.quality")
 
         val appVersion = providers.gradleProperty("appVersion").get()
-        // Release signing from the environment (CI secrets); without it the release APK is unsigned.
-        val releaseKeystore: String? = System.getenv("UK_KEYSTORE_FILE")
 
         extensions.configure(ApplicationExtension::class.java) {
             configureAndroidCommon(this)
@@ -30,16 +28,6 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 create("full") { dimension = "distribution" }
                 create("lite") { dimension = "distribution" }
             }
-            signingConfigs {
-                if (releaseKeystore != null) {
-                    create("release") {
-                        storeFile = file(releaseKeystore)
-                        storePassword = System.getenv("UK_KEYSTORE_PASSWORD")
-                        keyAlias = System.getenv("UK_KEY_ALIAS")
-                        keyPassword = System.getenv("UK_KEY_PASSWORD")
-                    }
-                }
-            }
             // Reproducible builds (F-Droid): no Google-encrypted dependency blob in the APK.
             dependenciesInfo {
                 includeInApk = false
@@ -47,7 +35,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             }
             buildTypes {
                 release {
-                    signingConfig = signingConfigs.findByName("release")
+                    // Never signed by Gradle: the release workflow signs in a job of its own.
                     // The git commit is not part of the APK: a build from a source tarball must match.
                     vcsInfo.include = false
                     isMinifyEnabled = true

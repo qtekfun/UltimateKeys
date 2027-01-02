@@ -24,7 +24,6 @@ Full local gate: `./gradlew spotlessCheck check assembleDebug assembleRelease` (
 - `originalityCheck` task is due in Phase 3 (3.10); CI_CD lists it in `check` from then.
 - Owner rule (updated 2026-10-08): NEVER use the connected Pixel 8 or any device (no adb install/ime/tests). Use CI emulator and HUMAN_VERIFICATION.md. Avoid /tmp.
 - GitGuardian once reported a false positive on the phase 4 PR (no secret in the diff); it passed on later PRs.
-- Agents work in worktrees outside `.claude/worktrees` (ktlint ruleProviders quirk under that path) and must not use `git add -A` (a worktree link was committed once).
 - The ADR numbers 0009 (voice), 0012 (clipboard/emoji) and 0020 (gestures) are taken; pick the next free one.
 - Regenerate `gradle/verification-metadata.xml` whenever dependencies change: run `./gradlew --write-verification-metadata sha256 clean check assembleDebug assembleRelease assembleFullDebugAndroidTest` with a clean `GRADLE_USER_HOME` under `~/.cache`, then delete it.
 - Memory: several Gradle daemons from other projects can exhaust RAM; run builds with `--max-workers=2` when the machine is busy.

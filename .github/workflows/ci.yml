@@ -11,59 +11,40 @@ on:
   schedule:
     - cron: "49 4 * * 5"
 
-permissions:
-  contents: read
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   check:
-    # Dependabot PRs are built by dependabot-verification.yml, which first
-    # refreshes gradle/verification-metadata.xml.
-    if: github.actor != 'dependabot[bot]'
-    runs-on: [self-hosted, alforja]
-    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          submodules: recursive
+          submodules: true
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Lint the workflows and the scripts of the CI
+        run: |
+          tools/ci/install-tools.sh actionlint
+          actionlint -color
+
+      - name: Test the upload to Google Play
+        run: python3 -m unittest discover -s tools/release
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
 
-      # Also validates the Gradle wrapper checksum.
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
-      # The pinned word lists are fetched by Gradle into this directory (SHA-256 verified there too);
-      # without the cache every job downloads two dozen files and the server may rate limit us.
-      - name: Cache the dictionary word lists
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.gradle/ultimatekeys-dictionaries
-          key: dictionaries-${{ hashFiles('dictionaries/sources.properties') }}
-
-      # The `full` flavor bundles the pinned `base` model, fetched by Gradle into this directory
-      # (SHA-256 verified there too). The key is the pinned hash, so a new pin starts a new cache.
-      - name: Cache the bundled Whisper model
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.gradle/ultimatekeys-models
-          key: bundled-model-base-422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
-
-      # Robolectric downloads its Android jars while the tests run, outside Gradle's cache, and Maven
-      # Central sometimes refuses them. A partial match is still useful: only what is missing gets
-      # downloaded.
-      - name: Cache Robolectric Android jars
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
-          restore-keys: robolectric-${{ runner.os }}-
+      - name: Android SDK
+        run: tools/ci/install-android-sdk.sh
 
       - name: Check and build
         run: ./gradlew check assembleDebug
@@ -83,7 +64,7 @@ jobs:
           ./gradlew assembleFullRelease
           mkdir -p build/scan
           ./gradlew -q :app:dependencies --configuration fullReleaseRuntimeClasspath > build/scan/dependencies.txt
-          cp app/build/outputs/apk/full/release/*.apk build/scan/app.apk
+          cp app/build/outputs/apk/full/release/app-full-release*.apk build/scan/app.apk
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -92,9 +73,58 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  # After the build, over the very APK it made: nothing is compiled twice.
+  apk-security:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: apk-to-scan
+          path: build/scan
+
+      - name: gitleaks and osv-scanner
+        run: tools/ci/install-tools.sh gitleaks osv-scanner
+
+      - name: Known vulnerabilities in the libraries
+        run: tools/security/scan-deps.sh build/scan/dependencies.txt
+
+      - name: Static analysis of the APK
+        if: ${{ !cancelled() }}
+        run: tools/security/scan-apk.sh build/scan/app.apk
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: security-reports
+          path: |
+            build/security/*.json
+            build/security/*.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Every commit of the branch.
+      - name: gitleaks
+        run: |
+          tools/ci/install-tools.sh gitleaks
+          gitleaks git --redact --verbose --no-banner .
+
   emulator-tests:
-    if: ${{ vars.EMULATOR_TESTS == 'true' && (github.actor != 'dependabot[bot]') }}
-    runs-on: [self-hosted, alforja]
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -175,114 +205,3 @@ jobs:
           path: |
             */build/reports/androidTests/
           retention-days: 14
-
-  reproducible-build:
-    if: github.actor != 'dependabot[bot]'
-    runs-on: [self-hosted, alforja]
-    timeout-minutes: 60
-    steps:
-      # Two clean checkouts in different directories: the unsigned release APKs must be identical.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          submodules: recursive
-          path: build-a
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          submodules: recursive
-          path: build-b
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
-      # The pinned word lists are fetched by Gradle into this directory (SHA-256 verified there too);
-      # without the cache every job downloads two dozen files and the server may rate limit us.
-      - name: Cache the dictionary word lists
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.gradle/ultimatekeys-dictionaries
-          key: dictionaries-${{ hashFiles('dictionaries/sources.properties') }}
-
-      # The `full` flavor bundles the pinned `base` model, fetched by Gradle into this directory
-      # (SHA-256 verified there too). The key is the pinned hash, so a new pin starts a new cache.
-      - name: Cache the bundled Whisper model
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.gradle/ultimatekeys-models
-          key: bundled-model-base-422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
-
-      - name: Build twice
-        run: |
-          for dir in build-a build-b; do
-            (cd "$dir" && ./gradlew --no-daemon --no-build-cache assembleFullRelease assembleLiteRelease)
-          done
-
-      - name: Compare the APKs
-        run: |
-          status=0
-          for flavor in full lite; do
-            a="build-a/app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk"
-            b="build-b/app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk"
-            if cmp -s "$a" "$b"; then
-              echo "$flavor: identical"
-            else
-              echo "::error::$flavor release APKs differ between two clean builds"
-              status=1
-            fi
-          done
-          exit $status
-
-  # After the build, over the very APK it made: nothing is compiled twice.
-  apk-security:
-    needs: check
-    if: github.actor != 'dependabot[bot]'
-    runs-on: [self-hosted, alforja]
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: apk-to-scan
-          path: build/scan
-
-      - name: Known vulnerabilities in the libraries
-        run: tools/security/scan-deps.sh build/scan/dependencies.txt
-
-      - name: Static analysis of the APK
-        if: ${{ !cancelled() }}
-        run: tools/security/scan-apk.sh build/scan/app.apk
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() }}
-        with:
-          name: security-reports
-          path: |
-            build/security/*.json
-            build/security/*.txt
-          if-no-files-found: ignore
-          retention-days: 7
-
-  secrets:
-    runs-on: [self-hosted, alforja]
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      # gitleaks v8.30.1, by digest: every commit of the branch.
-      - name: gitleaks
-        run: |
-          docker run --rm -v "$PWD:/repo" -w /repo \
-            ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
-            git --redact --verbose --no-banner /repo

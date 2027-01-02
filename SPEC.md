@@ -1,6 +1,6 @@
 # UltimateKeys — Product & Technical Specification
 
-> Spec-driven development document for Claude Code.
+> Spec-driven development document .
 > Package: `com.alforjadigital.ultimatekeys` · License: GPL-3.0 (same as the rest of the Ultimate family; third-party components keep their own licenses)
 > All code, comments, commits, issues, docs and UI strings (default locale) are in **English**. Spanish is an additional UI translation.
 

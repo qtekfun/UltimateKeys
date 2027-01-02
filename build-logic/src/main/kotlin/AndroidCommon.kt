@@ -19,7 +19,7 @@ internal fun Project.configureAndroidCommon(android: CommonExtension) {
         compileOptions.targetCompatibility = JavaVersion.VERSION_17
         lint.warningsAsErrors = true
         lint.abortOnError = true
-        // Dependabot owns version bumps; a new upstream release must not turn CI red.
+        // Renovate owns version bumps; a new upstream release must not turn CI red.
         lint.disable += setOf("NewerVersionAvailable", "GradleDependency", "AndroidGradlePluginVersion")
         lint.checkReleaseBuilds = true
         testOptions.unitTests.all { it.useJUnitPlatform() }
@@ -37,6 +37,9 @@ internal fun Project.configureAndroidCommon(android: CommonExtension) {
         val tmp = layout.buildDirectory.dir("tmp/test-files").get().asFile
         doFirst { tmp.mkdirs() }
         systemProperty("java.io.tmpdir", tmp.path)
+        // Robolectric downloads Android by itself: from the same mirror as settings.gradle.kts.
+        systemProperty("robolectric.dependency.repo.id", "maven-central-mirror")
+        systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
     }
     dependencies {
         add("testImplementation", platform(libs.findLibrary("junit-bom").get()))

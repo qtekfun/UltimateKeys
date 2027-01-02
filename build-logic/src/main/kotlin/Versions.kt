@@ -19,16 +19,13 @@ internal val Project.libs: VersionCatalog
     get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
 /**
- * Derives the Android version code from a SemVer string, exactly as UltimateDeck does:
- * `(MAJOR*10000 + MINOR*100 + PATCH) * 100 + N`, with N = 99 for a final release.
+ * Derives the Android version code from a SemVer string: `(MAJOR*10000 + MINOR*100 + PATCH) * 100 + 99`.
+ * The 99 keeps it above the release candidates of old.
  */
 fun versionCodeOf(version: String): Int {
-    val match = Regex("""(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?""").matchEntire(version)
-        ?: error("appVersion must be MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-rc.N: $version")
-    val (major, minor, patch, rc) = match.destructured
-    require(minor.toInt() < 100 && patch.toInt() < 100 && (rc.isEmpty() || rc.toInt() in 1..98)) {
-        "Version component out of range: $version"
-    }
-    val base = major.toInt() * 10_000 + minor.toInt() * 100 + patch.toInt()
-    return base * 100 + (rc.toIntOrNull() ?: 99)
+    val match = Regex("""(\d+)\.(\d+)\.(\d+)""").matchEntire(version)
+        ?: error("appVersion must be MAJOR.MINOR.PATCH: $version")
+    val (major, minor, patch) = match.destructured.toList().map { it.toInt() }
+    require(minor < 100 && patch < 100) { "Version component out of range: $version" }
+    return (major * 10_000 + minor * 100 + patch) * 100 + 99
 }
